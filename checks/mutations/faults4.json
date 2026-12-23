@@ -1,0 +1,116 @@
+{
+  "sla": [
+    [
+      2,
+      1,
+      "Обнулить время ответа",
+      "x['used'][0]=0"
+    ],
+    [
+      1,
+      2,
+      "Скрыть перерасход",
+      "x['remaining']=[max(v,0) for v in x['remaining']]"
+    ],
+    [
+      3,
+      1,
+      "Игнорировать паузу",
+      "x['state']=['running' if s=='paused' else s for s in x['state']]"
+    ],
+    [
+      4,
+      1,
+      "Забыть прошлое нарушение",
+      "x['breached']=[v<0 for v in x['remaining']]"
+    ],
+    [
+      6,
+      1,
+      "Потерять перевод",
+      "x['team']='A'"
+    ],
+    [
+      5,
+      1,
+      "Сбросить приоритет",
+      "x['priority']='P2'"
+    ]
+  ],
+  "debt": [
+    [
+      1,
+      1,
+      "Пропустить платёж третьего лица в расшифровке",
+      "x['trace']=[v for v in x['trace'] if v[2]>0]"
+    ],
+    [
+      3,
+      1,
+      "Оставить одного получателя зачёта",
+      "x['trace']=[v for v in x['trace'] if v[0]!='O' or v[1]=='A']"
+    ],
+    [
+      5,
+      1,
+      "Скрыть сторно",
+      "x['trace']=[v for v in x['trace'] if v[0]!='R']"
+    ],
+    [
+      8,
+      1,
+      "Потерять аванс",
+      "[v.update(advance=0) for v in x['rows']]"
+    ],
+    [
+      10,
+      1,
+      "Потерять нулевые строки",
+      "x['rows']=[v for v in x['rows'] if any(a for k,a in v.items() if k!='client')]"
+    ],
+    [
+      11,
+      1,
+      "Сместить возраст долга",
+      "[v.update(d1_30=v['d1_30']+v['d31_60'],d31_60=0) for v in x['rows']]"
+    ]
+  ],
+  "sync": [
+    [
+      1,
+      1,
+      "Потерять заголовок",
+      "[v['fields'].pop('title',None) for v in x['records']]"
+    ],
+    [
+      2,
+      1,
+      "Оставить один вариант",
+      "[v['fields'].update({k:a[:1] for k,a in v['fields'].items()}) for v in x['records']]"
+    ],
+    [
+      3,
+      1,
+      "Потерять предшественников",
+      "[v.update(seen=[]) for v in x['send']]"
+    ],
+    [
+      4,
+      1,
+      "Забыть конфликт с удалением",
+      "[v['fields'].update({k:[b for b in a if b is not None] for k,a in v['fields'].items()}) for v in x['records']]"
+    ],
+    [
+      7,
+      1,
+      "Не показать удаление",
+      "x['deleted']=[]"
+    ],
+    [
+      12,
+      3,
+      "Потерять мигрировавшую правку",
+      "x['send']=[v for v in x['send'] if not v['key'].startswith('local/')]"
+    ]
+  ]
+}

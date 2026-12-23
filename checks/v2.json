@@ -1,0 +1,2203 @@
+{
+  "sla": [
+    {
+      "id": "sla-v2-01",
+      "title": "Закрытие сокращённой смены",
+      "input": [
+        {
+          "start": "2027-01-08T15:40",
+          "minutes": 20,
+          "holidays": [],
+          "calendar": {
+            "2027-01-08": [
+              "09:00",
+              "16:00"
+            ]
+          },
+          "tariff": "standard"
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-08T16:00"
+        }
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "sla-v2-02",
+      "title": "Обращение в момент закрытия",
+      "input": [
+        {
+          "start": "2027-01-08T16:00",
+          "minutes": 1,
+          "holidays": [],
+          "calendar": {
+            "2027-01-08": [
+              "09:00",
+              "16:00"
+            ]
+          }
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-11T09:01"
+        }
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "sla-v2-03",
+      "title": "Перенос на рабочую субботу",
+      "input": [
+        {
+          "start": "2027-01-08T17:55",
+          "minutes": 25,
+          "holidays": [],
+          "calendar": {
+            "2027-01-09": [
+              "10:00",
+              "14:00"
+            ]
+          },
+          "tariff": "standard"
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-09T10:20"
+        }
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "sla-v2-04",
+      "title": "Смена в праздник",
+      "input": [
+        {
+          "start": "2027-01-11T08:30",
+          "minutes": 120,
+          "holidays": [
+            "2027-01-11"
+          ],
+          "calendar": {
+            "2027-01-11": [
+              "11:00",
+              "13:00"
+            ]
+          },
+          "tariff": "standard"
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-11T13:00"
+        }
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "sla-v2-05",
+      "title": "Дополнительный выходной",
+      "input": [
+        {
+          "start": "2027-01-11T16:00",
+          "minutes": 30,
+          "holidays": [],
+          "calendar": {
+            "2027-01-11": null,
+            "2027-01-12": null
+          }
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-13T09:30"
+        }
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "sla-v2-06",
+      "title": "Два исключения и праздник",
+      "input": [
+        {
+          "start": "2027-01-07T17:50",
+          "minutes": 100,
+          "holidays": [
+            "2027-01-08"
+          ],
+          "calendar": {
+            "2027-01-09": [
+              "12:00",
+              "13:00"
+            ],
+            "2027-01-10": [
+              "11:00",
+              "13:00"
+            ]
+          },
+          "tariff": "standard"
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-10T11:30"
+        }
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "sla-v2-07",
+      "title": "Расширенный в выходной",
+      "input": [
+        {
+          "start": "2027-01-09T07:15",
+          "minutes": 45,
+          "holidays": [
+            "2027-01-09"
+          ],
+          "calendar": {
+            "2027-01-09": null
+          },
+          "tariff": "extended"
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-09T08:45"
+        }
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "sla-v2-08",
+      "title": "Расширенный до конца смены",
+      "input": [
+        {
+          "start": "2027-01-09T08:00",
+          "minutes": 840,
+          "holidays": [],
+          "calendar": {},
+          "tariff": "extended"
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-09T22:00"
+        }
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "sla-v2-09",
+      "title": "Расширенный после закрытия",
+      "input": [
+        {
+          "start": "2027-01-09T22:00",
+          "minutes": 850,
+          "holidays": [
+            "2027-01-10"
+          ],
+          "calendar": {
+            "2027-01-10": [
+              "09:00",
+              "10:00"
+            ]
+          },
+          "tariff": "extended"
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-11T08:10"
+        }
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "sla-v2-10",
+      "title": "Премиальный через полночь",
+      "input": [
+        {
+          "start": "2027-01-08T23:59",
+          "minutes": 2,
+          "holidays": [
+            "2027-01-09"
+          ],
+          "calendar": {
+            "2027-01-09": null
+          },
+          "tariff": "premium"
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-09T00:01"
+        }
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "sla-v2-11",
+      "title": "Премиальный на несколько дней",
+      "input": [
+        {
+          "start": "2027-01-10T07:10",
+          "minutes": 2910,
+          "holidays": [],
+          "calendar": {},
+          "tariff": "premium"
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-12T07:40"
+        }
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "sla-v2-12",
+      "title": "Нестандартные границы смены",
+      "input": [
+        {
+          "start": "2027-01-11T08:05",
+          "minutes": 31,
+          "holidays": [],
+          "calendar": {
+            "2027-01-11": [
+              "08:12",
+              "08:42"
+            ]
+          },
+          "tariff": "standard"
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-12T09:01"
+        }
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    }
+  ],
+  "debt": [
+    {
+      "id": "debt-v2-01",
+      "title": "Назначение важнее возраста",
+      "input": [
+        {
+          "as_of": "2027-03-01",
+          "invoices": [
+            {
+              "id": "1",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-01-15",
+              "amount": 100
+            },
+            {
+              "id": "2",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-04-10",
+              "amount": 150
+            }
+          ],
+          "payments": [
+            {
+              "id": "x",
+              "amount": 120,
+              "client": "A",
+              "date": "2027-02-05",
+              "invoice_id": "2"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 30,
+            "d1_30": 0,
+            "d31_60": 100,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "debt-v2-02",
+      "title": "Два частичных платежа",
+      "input": [
+        {
+          "as_of": "2027-03-01",
+          "invoices": [
+            {
+              "id": "2",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-04-10",
+              "amount": 150
+            },
+            {
+              "id": "1",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-01-15",
+              "amount": 100
+            }
+          ],
+          "payments": [
+            {
+              "id": "y",
+              "amount": 10,
+              "client": "A",
+              "date": "2027-02-05",
+              "invoice_id": "2"
+            },
+            {
+              "id": "x",
+              "amount": 100,
+              "client": "A",
+              "date": "2027-02-05",
+              "invoice_id": "2"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 40,
+            "d1_30": 0,
+            "d31_60": 100,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "debt-v2-03",
+      "title": "Излишек на старейший долг",
+      "input": [
+        {
+          "as_of": "2027-03-01",
+          "invoices": [
+            {
+              "id": "3",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-02-27",
+              "amount": 70
+            },
+            {
+              "id": "1",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-01-15",
+              "amount": 100
+            },
+            {
+              "id": "2",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-04-10",
+              "amount": 150
+            }
+          ],
+          "payments": [
+            {
+              "id": "x",
+              "amount": 175,
+              "client": "A",
+              "date": "2027-02-05",
+              "invoice_id": "2"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 0,
+            "d1_30": 70,
+            "d31_60": 75,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "debt-v2-04",
+      "title": "Сначала целевые, затем свободные",
+      "input": [
+        {
+          "as_of": "2027-03-01",
+          "invoices": [
+            {
+              "id": "1",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-01-15",
+              "amount": 100
+            },
+            {
+              "id": "2",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-04-10",
+              "amount": 150
+            },
+            {
+              "id": "3",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-02-27",
+              "amount": 70
+            }
+          ],
+          "payments": [
+            {
+              "id": "f",
+              "amount": 80,
+              "client": "A",
+              "date": "2027-02-05"
+            },
+            {
+              "id": "t",
+              "amount": 90,
+              "client": "A",
+              "date": "2027-02-05",
+              "invoice_id": "1"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 150,
+            "d1_30": 0,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "debt-v2-05",
+      "title": "Излишек в аванс",
+      "input": [
+        {
+          "as_of": "2027-03-01",
+          "invoices": [
+            {
+              "id": "1",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-01-15",
+              "amount": 100
+            },
+            {
+              "id": "2",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-04-10",
+              "amount": 150
+            }
+          ],
+          "payments": [
+            {
+              "id": "y",
+              "amount": 35,
+              "client": "A",
+              "date": "2027-02-05"
+            },
+            {
+              "id": "x",
+              "amount": 240,
+              "client": "A",
+              "date": "2027-02-05",
+              "invoice_id": "2"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 0,
+            "d1_30": 0,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 25
+          }
+        ]
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "debt-v2-06",
+      "title": "За день до отмены",
+      "input": [
+        {
+          "as_of": "2027-02-28",
+          "invoices": [
+            {
+              "id": "1",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-01-15",
+              "amount": 100
+            },
+            {
+              "id": "2",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-04-10",
+              "amount": 150
+            }
+          ],
+          "payments": [
+            {
+              "id": "x",
+              "amount": 110,
+              "client": "A",
+              "date": "2027-02-05",
+              "invoice_id": "2",
+              "cancelled_on": "2027-03-01"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 40,
+            "d1_30": 0,
+            "d31_60": 100,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "debt-v2-07",
+      "title": "В день отмены",
+      "input": [
+        {
+          "as_of": "2027-03-01",
+          "invoices": [
+            {
+              "id": "1",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-01-15",
+              "amount": 100
+            },
+            {
+              "id": "2",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-04-10",
+              "amount": 150
+            }
+          ],
+          "payments": [
+            {
+              "id": "x",
+              "amount": 110,
+              "client": "A",
+              "date": "2027-02-05",
+              "invoice_id": "2",
+              "cancelled_on": "2027-03-01"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 150,
+            "d1_30": 0,
+            "d31_60": 100,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "debt-v2-08",
+      "title": "Отмена свободного платежа",
+      "input": [
+        {
+          "as_of": "2027-03-01",
+          "invoices": [
+            {
+              "id": "1",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-01-15",
+              "amount": 100
+            },
+            {
+              "id": "2",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-04-10",
+              "amount": 150
+            }
+          ],
+          "payments": [
+            {
+              "id": "x",
+              "amount": 200,
+              "client": "A",
+              "date": "2027-02-05",
+              "cancelled_on": "2027-02-28"
+            },
+            {
+              "id": "y",
+              "amount": 40,
+              "client": "A",
+              "date": "2027-02-05",
+              "invoice_id": "2"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 110,
+            "d1_30": 0,
+            "d31_60": 100,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "debt-v2-09",
+      "title": "У клиента отменены все платежи",
+      "input": [
+        {
+          "as_of": "2027-03-01",
+          "invoices": [],
+          "payments": [
+            {
+              "id": "x",
+              "amount": 5,
+              "client": "A",
+              "date": "2027-02-05",
+              "cancelled_on": "2027-03-01"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        []
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "debt-v2-10",
+      "title": "Резерв до выставления счёта",
+      "input": [
+        {
+          "as_of": "2027-03-01",
+          "invoices": [
+            {
+              "id": "2",
+              "client": "A",
+              "issued": "2027-03-02",
+              "due": "2027-04-10",
+              "amount": 150
+            },
+            {
+              "id": "1",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-01-15",
+              "amount": 100
+            }
+          ],
+          "payments": [
+            {
+              "id": "y",
+              "amount": 20,
+              "client": "A",
+              "date": "2027-02-05"
+            },
+            {
+              "id": "x",
+              "amount": 200,
+              "client": "A",
+              "date": "2027-02-05",
+              "invoice_id": "2"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 0,
+            "d1_30": 0,
+            "d31_60": 80,
+            "d61_plus": 0,
+            "advance": 200
+          }
+        ]
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "debt-v2-11",
+      "title": "Зачёт резерва в день выставления",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [
+            {
+              "id": "2",
+              "client": "A",
+              "issued": "2027-03-02",
+              "due": "2027-04-10",
+              "amount": 150
+            },
+            {
+              "id": "1",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-01-15",
+              "amount": 100
+            }
+          ],
+          "payments": [
+            {
+              "id": "x",
+              "amount": 200,
+              "client": "A",
+              "date": "2027-02-05",
+              "invoice_id": "2"
+            },
+            {
+              "id": "y",
+              "amount": 20,
+              "client": "A",
+              "date": "2027-02-05"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 0,
+            "d1_30": 0,
+            "d31_60": 30,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "debt-v2-12",
+      "title": "Разные клиенты и повтор документа",
+      "input": [
+        {
+          "as_of": "2027-03-01",
+          "invoices": [
+            {
+              "id": "1",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-01-15",
+              "amount": 100
+            },
+            {
+              "id": "2",
+              "client": "A",
+              "issued": "2027-01-01",
+              "due": "2027-04-10",
+              "amount": 150
+            },
+            {
+              "id": "4",
+              "client": "B",
+              "issued": "2027-01-01",
+              "due": "2027-01-02",
+              "amount": 45
+            }
+          ],
+          "payments": [
+            {
+              "id": "x",
+              "amount": 170,
+              "client": "A",
+              "date": "2027-02-05",
+              "invoice_id": "2"
+            },
+            {
+              "id": "x",
+              "amount": 170,
+              "client": "A",
+              "date": "2027-02-05",
+              "invoice_id": "2"
+            },
+            {
+              "id": "z",
+              "amount": 40,
+              "client": "B",
+              "date": "2027-02-05",
+              "invoice_id": "4"
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 0,
+            "d1_30": 0,
+            "d31_60": 80,
+            "d61_plus": 0,
+            "advance": 0
+          },
+          {
+            "client": "B",
+            "current": 0,
+            "d1_30": 0,
+            "d31_60": 5,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    }
+  ],
+  "sync": [
+    {
+      "id": "sync-v2-01",
+      "title": "Свернуть цепочку локальных правок",
+      "input": [
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "add",
+              "id": "a",
+              "text": "А"
+            },
+            {
+              "op": "edit",
+              "id": "a",
+              "text": "A2"
+            },
+            {
+              "op": "edit",
+              "id": "a",
+              "text": "Итог"
+            }
+          ],
+          "remote": [],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            {
+              "id": "a",
+              "text": "Итог",
+              "rev": 1
+            }
+          ],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        }
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "sync-v2-02",
+      "title": "Отменить неотправленное создание",
+      "input": [
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "add",
+              "id": "a",
+              "text": "А"
+            },
+            {
+              "op": "add",
+              "id": "b",
+              "text": "Б"
+            }
+          ],
+          "remote": [],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "delete",
+              "id": "a"
+            }
+          ],
+          "remote": [],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "add",
+              "id": "a",
+              "text": "А"
+            }
+          ],
+          "remote": [
+            {
+              "id": "b",
+              "text": "Б",
+              "rev": 1
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [],
+          "confirmed": [],
+          "pending": [
+            "a",
+            "b"
+          ],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [
+            {
+              "id": "b",
+              "text": "Б",
+              "rev": 1
+            }
+          ],
+          "confirmed": [
+            "b"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": [
+            "a"
+          ]
+        },
+        {
+          "sent": [],
+          "confirmed": [
+            "b"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": [
+            "a"
+          ]
+        }
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "sync-v2-03",
+      "title": "Правка после подтверждения",
+      "input": [
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "add",
+              "id": "a",
+              "text": "А"
+            }
+          ],
+          "remote": [],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "edit",
+              "id": "a",
+              "text": "A2"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            }
+          ],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "A2",
+              "rev": 2
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            }
+          ],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [],
+          "confirmed": [],
+          "pending": [
+            "a"
+          ],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [
+            {
+              "id": "a",
+              "text": "A2",
+              "rev": 2
+            }
+          ],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        }
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "sync-v2-04",
+      "title": "Удаление после подтверждения",
+      "input": [
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "add",
+              "id": "a",
+              "text": "А"
+            }
+          ],
+          "remote": [],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "delete",
+              "id": "a"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [],
+          "remote": [],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            }
+          ],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [
+            {
+              "id": "a",
+              "deleted": true,
+              "rev": 2
+            }
+          ],
+          "confirmed": [],
+          "pending": [],
+          "conflict": [],
+          "deleted": [
+            "a"
+          ]
+        },
+        {
+          "sent": [],
+          "confirmed": [],
+          "pending": [],
+          "conflict": [],
+          "deleted": [
+            "a"
+          ]
+        }
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "sync-v2-05",
+      "title": "Сервер изменился, выбран локальный текст",
+      "input": [
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "add",
+              "id": "a",
+              "text": "А"
+            }
+          ],
+          "remote": [],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "edit",
+              "id": "a",
+              "text": "A2"
+            },
+            {
+              "op": "add",
+              "id": "b",
+              "text": "Б"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "X",
+              "rev": 2
+            }
+          ],
+          "limit": 1,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "resolve",
+              "id": "a",
+              "use": "local"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "X",
+              "rev": 2
+            },
+            {
+              "id": "b",
+              "text": "Б",
+              "rev": 1
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            }
+          ],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [
+            {
+              "id": "b",
+              "text": "Б",
+              "rev": 1
+            }
+          ],
+          "confirmed": [
+            "b"
+          ],
+          "pending": [],
+          "conflict": [
+            "a"
+          ],
+          "deleted": []
+        },
+        {
+          "sent": [
+            {
+              "id": "a",
+              "text": "A2",
+              "rev": 3
+            }
+          ],
+          "confirmed": [
+            "a",
+            "b"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        }
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "sync-v2-06",
+      "title": "Конфликт удаления, выбран сервер",
+      "input": [
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "add",
+              "id": "a",
+              "text": "А"
+            }
+          ],
+          "remote": [],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "delete",
+              "id": "a"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "X",
+              "rev": 2
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "resolve",
+              "id": "a",
+              "use": "remote"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "X",
+              "rev": 2
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "edit",
+              "id": "a",
+              "text": "A2"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "X",
+              "rev": 2
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            }
+          ],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [],
+          "confirmed": [],
+          "pending": [],
+          "conflict": [
+            "a"
+          ],
+          "deleted": []
+        },
+        {
+          "sent": [],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [
+            {
+              "id": "a",
+              "text": "A2",
+              "rev": 3
+            }
+          ],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        }
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "sync-v2-07",
+      "title": "Потеря подтверждения правки",
+      "input": [
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "add",
+              "id": "a",
+              "text": "А"
+            }
+          ],
+          "remote": [],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "edit",
+              "id": "a",
+              "text": "A2"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            }
+          ],
+          "limit": 3,
+          "lose_ack": true
+        },
+        {
+          "version": 2,
+          "ops": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "A2",
+              "rev": 2
+            }
+          ],
+          "limit": 0,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            }
+          ],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [
+            {
+              "id": "a",
+              "text": "A2",
+              "rev": 2
+            }
+          ],
+          "confirmed": [],
+          "pending": [
+            "a"
+          ],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        }
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "sync-v2-08",
+      "title": "Потеря подтверждения удаления",
+      "input": [
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "add",
+              "id": "a",
+              "text": "А"
+            }
+          ],
+          "remote": [],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "delete",
+              "id": "a"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            }
+          ],
+          "limit": 3,
+          "lose_ack": true
+        },
+        {
+          "version": 2,
+          "ops": [],
+          "remote": [],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            }
+          ],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [
+            {
+              "id": "a",
+              "deleted": true,
+              "rev": 2
+            }
+          ],
+          "confirmed": [],
+          "pending": [
+            "a"
+          ],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [],
+          "confirmed": [],
+          "pending": [],
+          "conflict": [],
+          "deleted": [
+            "a"
+          ]
+        }
+      ],
+      "legacy": 0,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "sync-v2-09",
+      "title": "Внешняя правка и совпавшие тексты",
+      "input": [
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "add",
+              "id": "a",
+              "text": "А"
+            }
+          ],
+          "remote": [],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "X",
+              "rev": 2
+            }
+          ],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "edit",
+              "id": "a",
+              "text": "A2"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "A2",
+              "rev": 3
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "delete",
+              "id": "a"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "A2",
+              "rev": 3
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            }
+          ],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [
+            {
+              "id": "a",
+              "deleted": true,
+              "rev": 4
+            }
+          ],
+          "confirmed": [],
+          "pending": [],
+          "conflict": [],
+          "deleted": [
+            "a"
+          ]
+        }
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "sync-v2-10",
+      "title": "Лимит, порядок и потеря последнего ответа",
+      "input": [
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "add",
+              "id": "b",
+              "text": "Б"
+            },
+            {
+              "op": "add",
+              "id": "a",
+              "text": "А"
+            },
+            {
+              "op": "add",
+              "id": "c",
+              "text": "В"
+            }
+          ],
+          "remote": [],
+          "limit": 2,
+          "lose_ack": true
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "edit",
+              "id": "b",
+              "text": "B2"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            },
+            {
+              "id": "b",
+              "text": "Б",
+              "rev": 1
+            }
+          ],
+          "limit": 1,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            },
+            {
+              "id": "b",
+              "text": "B2",
+              "rev": 2
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            {
+              "id": "b",
+              "text": "Б",
+              "rev": 1
+            },
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            }
+          ],
+          "confirmed": [
+            "b"
+          ],
+          "pending": [
+            "a",
+            "c"
+          ],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [
+            {
+              "id": "b",
+              "text": "B2",
+              "rev": 2
+            }
+          ],
+          "confirmed": [
+            "b",
+            "a"
+          ],
+          "pending": [
+            "c"
+          ],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [
+            {
+              "id": "c",
+              "text": "В",
+              "rev": 1
+            }
+          ],
+          "confirmed": [
+            "b",
+            "a",
+            "c"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        }
+      ],
+      "legacy": 0,
+      "critical": false,
+      "core": true
+    },
+    {
+      "id": "sync-v2-11",
+      "title": "Переход v1 с неподтверждённой отправкой",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "b",
+              "text": "Б"
+            },
+            {
+              "id": "a",
+              "text": "А"
+            },
+            {
+              "id": "c",
+              "text": "В"
+            }
+          ],
+          "remote": [],
+          "limit": 2,
+          "lose_ack": true
+        },
+        {
+          "version": 2,
+          "ops": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            },
+            {
+              "id": "b",
+              "text": "Б",
+              "rev": 1
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "edit",
+              "id": "a",
+              "text": "A2"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 1
+            },
+            {
+              "id": "b",
+              "text": "Б",
+              "rev": 1
+            },
+            {
+              "id": "c",
+              "text": "В",
+              "rev": 1
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        null,
+        {
+          "sent": [
+            {
+              "id": "c",
+              "text": "В",
+              "rev": 1
+            }
+          ],
+          "confirmed": [
+            "b",
+            "a",
+            "c"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        },
+        {
+          "sent": [
+            {
+              "id": "a",
+              "text": "A2",
+              "rev": 2
+            }
+          ],
+          "confirmed": [
+            "b",
+            "a",
+            "c"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": []
+        }
+      ],
+      "legacy": 1,
+      "critical": true,
+      "core": true
+    },
+    {
+      "id": "sync-v2-12",
+      "title": "Переход v1 с конфликтом и очередью",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "a",
+              "text": "А"
+            },
+            {
+              "id": "b",
+              "text": "Б"
+            }
+          ],
+          "remote": [],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "X",
+              "rev": 2
+            }
+          ],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "version": 2,
+          "ops": [
+            {
+              "op": "resolve",
+              "id": "a",
+              "use": "local"
+            },
+            {
+              "op": "delete",
+              "id": "b"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "X",
+              "rev": 2
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        null,
+        {
+          "sent": [],
+          "confirmed": [],
+          "pending": [
+            "b"
+          ],
+          "conflict": [
+            "a"
+          ],
+          "deleted": []
+        },
+        {
+          "sent": [
+            {
+              "id": "a",
+              "text": "А",
+              "rev": 3
+            }
+          ],
+          "confirmed": [
+            "a"
+          ],
+          "pending": [],
+          "conflict": [],
+          "deleted": [
+            "b"
+          ]
+        }
+      ],
+      "legacy": 1,
+      "critical": true,
+      "core": true
+    }
+  ]
+}

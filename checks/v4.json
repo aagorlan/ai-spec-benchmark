@@ -1,0 +1,5684 @@
+{
+  "sla": [
+    {
+      "id": "sla-v4-01",
+      "name": "Граница лимита",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [],
+          "as_of": "2027-01-04T09:30",
+          "open": {
+            "at": "2027-01-04T09:00",
+            "team": "A",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        },
+        {
+          "version": 4,
+          "id": "x",
+          "events": [],
+          "as_of": "2027-01-04T09:31"
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            30,
+            30,
+            30
+          ],
+          "remaining": [
+            0,
+            90,
+            210
+          ],
+          "state": [
+            "running",
+            "running",
+            "running"
+          ],
+          "breached": [
+            false,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        },
+        {
+          "used": [
+            31,
+            31,
+            31
+          ],
+          "remaining": [
+            -1,
+            89,
+            209
+          ],
+          "state": [
+            "running",
+            "running",
+            "running"
+          ],
+          "breached": [
+            true,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "sla-v4-02",
+      "name": "Ответ и восстановление",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-04T09:15",
+              "op": "reply"
+            }
+          ],
+          "as_of": "2027-01-04T09:40",
+          "open": {
+            "at": "2027-01-04T09:00",
+            "team": "A",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        },
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-04T10:30",
+              "op": "restore"
+            }
+          ],
+          "as_of": "2027-01-04T10:45"
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            15,
+            40,
+            40
+          ],
+          "remaining": [
+            15,
+            80,
+            200
+          ],
+          "state": [
+            "done",
+            "running",
+            "running"
+          ],
+          "breached": [
+            false,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        },
+        {
+          "used": [
+            15,
+            90,
+            105
+          ],
+          "remaining": [
+            15,
+            30,
+            135
+          ],
+          "state": [
+            "done",
+            "done",
+            "running"
+          ],
+          "breached": [
+            false,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "sla-v4-03",
+      "name": "Пауза только решения",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-04T09:10",
+              "op": "wait"
+            }
+          ],
+          "as_of": "2027-01-04T10:00",
+          "open": {
+            "at": "2027-01-04T09:00",
+            "team": "A",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        },
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-04T10:20",
+              "op": "resume"
+            }
+          ],
+          "as_of": "2027-01-04T10:30"
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            60,
+            60,
+            10
+          ],
+          "remaining": [
+            -30,
+            60,
+            230
+          ],
+          "state": [
+            "running",
+            "running",
+            "paused"
+          ],
+          "breached": [
+            true,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        },
+        {
+          "used": [
+            90,
+            90,
+            20
+          ],
+          "remaining": [
+            -60,
+            30,
+            220
+          ],
+          "state": [
+            "running",
+            "running",
+            "running"
+          ],
+          "breached": [
+            true,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "sla-v4-04",
+      "name": "Уменьшение и возврат лимита",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-04T09:40",
+              "op": "priority",
+              "priority": "P1"
+            },
+            {
+              "at": "2027-01-04T09:45",
+              "op": "priority",
+              "priority": "P3"
+            }
+          ],
+          "as_of": "2027-01-04T09:50",
+          "open": {
+            "at": "2027-01-04T09:00",
+            "team": "A",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            50,
+            50,
+            50
+          ],
+          "remaining": [
+            10,
+            130,
+            310
+          ],
+          "state": [
+            "running",
+            "running",
+            "running"
+          ],
+          "breached": [
+            true,
+            true,
+            false
+          ],
+          "team": "A",
+          "priority": "P3"
+        }
+      ]
+    },
+    {
+      "id": "sla-v4-05",
+      "name": "Лимит после ответа",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-04T09:20",
+              "op": "reply"
+            },
+            {
+              "at": "2027-01-04T10:00",
+              "op": "priority",
+              "priority": "P1"
+            }
+          ],
+          "as_of": "2027-01-04T10:10",
+          "open": {
+            "at": "2027-01-04T09:00",
+            "team": "A",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            20,
+            70,
+            70
+          ],
+          "remaining": [
+            10,
+            -40,
+            -10
+          ],
+          "state": [
+            "done",
+            "running",
+            "running"
+          ],
+          "breached": [
+            false,
+            true,
+            true
+          ],
+          "team": "A",
+          "priority": "P1"
+        }
+      ]
+    },
+    {
+      "id": "sla-v4-06",
+      "name": "Вечерний перевод",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-04T18:30",
+              "op": "transfer",
+              "team": "B"
+            }
+          ],
+          "as_of": "2027-01-04T19:00",
+          "open": {
+            "at": "2027-01-04T17:30",
+            "team": "A",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            60,
+            60,
+            60
+          ],
+          "remaining": [
+            -30,
+            60,
+            180
+          ],
+          "state": [
+            "running",
+            "running",
+            "running"
+          ],
+          "breached": [
+            true,
+            false,
+            false
+          ],
+          "team": "B",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "sla-v4-07",
+      "name": "Перекрытия регионов",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [],
+          "as_of": "2027-01-04T11:15",
+          "open": {
+            "at": "2027-01-04T09:00",
+            "team": "C",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            90,
+            90,
+            90
+          ],
+          "remaining": [
+            -60,
+            30,
+            150
+          ],
+          "state": [
+            "running",
+            "running",
+            "running"
+          ],
+          "breached": [
+            true,
+            false,
+            false
+          ],
+          "team": "C",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "sla-v4-08",
+      "name": "Две заявки",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [],
+          "as_of": "2027-01-04T09:10",
+          "open": {
+            "at": "2027-01-04T09:00",
+            "team": "A",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        },
+        {
+          "version": 4,
+          "id": "z",
+          "events": [],
+          "as_of": "2027-01-04T10:20",
+          "open": {
+            "at": "2027-01-04T10:00",
+            "team": "A",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        },
+        {
+          "version": 4,
+          "id": "x",
+          "events": [],
+          "as_of": "2027-01-04T09:25"
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            10,
+            10,
+            10
+          ],
+          "remaining": [
+            20,
+            110,
+            230
+          ],
+          "state": [
+            "running",
+            "running",
+            "running"
+          ],
+          "breached": [
+            false,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        },
+        {
+          "used": [
+            20,
+            20,
+            20
+          ],
+          "remaining": [
+            10,
+            100,
+            220
+          ],
+          "state": [
+            "running",
+            "running",
+            "running"
+          ],
+          "breached": [
+            false,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        },
+        {
+          "used": [
+            25,
+            25,
+            25
+          ],
+          "remaining": [
+            5,
+            95,
+            215
+          ],
+          "state": [
+            "running",
+            "running",
+            "running"
+          ],
+          "breached": [
+            false,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "sla-v4-09",
+      "name": "Переоткрытие",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-04T09:20",
+              "op": "close"
+            },
+            {
+              "at": "2027-01-04T10:00",
+              "op": "reopen"
+            }
+          ],
+          "as_of": "2027-01-04T10:10",
+          "open": {
+            "at": "2027-01-04T09:00",
+            "team": "A",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            20,
+            30,
+            30
+          ],
+          "remaining": [
+            10,
+            90,
+            210
+          ],
+          "state": [
+            "done",
+            "running",
+            "running"
+          ],
+          "breached": [
+            false,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "sla-v4-10",
+      "name": "События в одну минуту",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-04T09:15",
+              "op": "priority",
+              "priority": "P1"
+            },
+            {
+              "at": "2027-01-04T09:15",
+              "op": "priority",
+              "priority": "P2"
+            },
+            {
+              "at": "2027-01-04T09:15",
+              "op": "reply"
+            }
+          ],
+          "as_of": "2027-01-04T09:15",
+          "open": {
+            "at": "2027-01-04T09:00",
+            "team": "A",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            15,
+            15,
+            15
+          ],
+          "remaining": [
+            15,
+            105,
+            225
+          ],
+          "state": [
+            "done",
+            "running",
+            "running"
+          ],
+          "breached": [
+            true,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "sla-v4-11",
+      "name": "Запрос до события",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-04T09:15",
+              "op": "reply"
+            },
+            {
+              "at": "2027-01-04T09:35",
+              "op": "wait"
+            },
+            {
+              "at": "2027-01-04T10:00",
+              "op": "close"
+            }
+          ],
+          "as_of": "2027-01-04T09:10",
+          "open": {
+            "at": "2027-01-04T09:00",
+            "team": "A",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        },
+        {
+          "version": 4,
+          "id": "x",
+          "events": [],
+          "as_of": "2027-01-04T10:10"
+        },
+        {
+          "version": 4,
+          "id": "x",
+          "events": [],
+          "as_of": "2027-01-04T09:40"
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            10,
+            10,
+            10
+          ],
+          "remaining": [
+            20,
+            110,
+            230
+          ],
+          "state": [
+            "running",
+            "running",
+            "running"
+          ],
+          "breached": [
+            false,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        },
+        {
+          "used": [
+            15,
+            60,
+            35
+          ],
+          "remaining": [
+            15,
+            60,
+            205
+          ],
+          "state": [
+            "done",
+            "done",
+            "done"
+          ],
+          "breached": [
+            false,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        },
+        {
+          "used": [
+            15,
+            40,
+            35
+          ],
+          "remaining": [
+            15,
+            80,
+            205
+          ],
+          "state": [
+            "done",
+            "running",
+            "paused"
+          ],
+          "breached": [
+            false,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "sla-v4-12",
+      "name": "Праздник и передача",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-05T08:45",
+              "op": "transfer",
+              "team": "E"
+            }
+          ],
+          "as_of": "2027-01-05T09:15",
+          "open": {
+            "at": "2027-01-04T09:00",
+            "team": "D",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            30,
+            30,
+            30
+          ],
+          "remaining": [
+            0,
+            90,
+            210
+          ],
+          "state": [
+            "running",
+            "running",
+            "running"
+          ],
+          "breached": [
+            false,
+            false,
+            false
+          ],
+          "team": "E",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "sla-v4-13",
+      "name": "Приоритет на паузе",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-04T10:05",
+              "op": "wait"
+            },
+            {
+              "at": "2027-01-04T10:20",
+              "op": "priority",
+              "priority": "P1"
+            }
+          ],
+          "as_of": "2027-01-04T10:20",
+          "open": {
+            "at": "2027-01-04T09:00",
+            "team": "A",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            80,
+            80,
+            65
+          ],
+          "remaining": [
+            -70,
+            -50,
+            -5
+          ],
+          "state": [
+            "running",
+            "running",
+            "paused"
+          ],
+          "breached": [
+            true,
+            true,
+            true
+          ],
+          "team": "A",
+          "priority": "P1"
+        }
+      ]
+    },
+    {
+      "id": "sla-v4-14",
+      "name": "Закрытие во время ожидания",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-04T09:30",
+              "op": "wait"
+            },
+            {
+              "at": "2027-01-04T10:00",
+              "op": "close"
+            },
+            {
+              "at": "2027-01-04T11:30",
+              "op": "reopen"
+            }
+          ],
+          "as_of": "2027-01-04T12:00",
+          "open": {
+            "at": "2027-01-04T09:00",
+            "team": "A",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            60,
+            90,
+            60
+          ],
+          "remaining": [
+            -30,
+            30,
+            180
+          ],
+          "state": [
+            "done",
+            "running",
+            "running"
+          ],
+          "breached": [
+            true,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "id": "sla-v4-15",
+      "name": "Завершённые таймеры",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-04T09:15",
+              "op": "reply"
+            },
+            {
+              "at": "2027-01-04T09:45",
+              "op": "restore"
+            },
+            {
+              "at": "2027-01-04T10:00",
+              "op": "priority",
+              "priority": "P1"
+            }
+          ],
+          "as_of": "2027-01-04T10:30",
+          "open": {
+            "at": "2027-01-04T09:00",
+            "team": "A",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            15,
+            45,
+            90
+          ],
+          "remaining": [
+            15,
+            75,
+            -30
+          ],
+          "state": [
+            "done",
+            "done",
+            "running"
+          ],
+          "breached": [
+            false,
+            false,
+            true
+          ],
+          "team": "A",
+          "priority": "P1"
+        }
+      ]
+    },
+    {
+      "id": "sla-v4-16",
+      "name": "Несколько циклов",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-04T09:10",
+              "op": "close"
+            },
+            {
+              "at": "2027-01-04T09:20",
+              "op": "reopen"
+            },
+            {
+              "at": "2027-01-04T09:30",
+              "op": "close"
+            }
+          ],
+          "as_of": "2027-01-04T10:00",
+          "open": {
+            "at": "2027-01-04T09:00",
+            "team": "A",
+            "priority": "P2",
+            "teams": {
+              "A": {},
+              "B": {
+                "tariff": "premium"
+              },
+              "C": {
+                "centers": [
+                  {
+                    "id": "60",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 60,
+                    "week": {
+                      "1": [
+                        [
+                          "10:00",
+                          "11:00"
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "id": "0",
+                    "tariffs": [
+                      "standard"
+                    ],
+                    "offset": 0,
+                    "week": {
+                      "1": [
+                        [
+                          "09:30",
+                          "10:15"
+                        ],
+                        [
+                          "11:00",
+                          "12:00"
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              },
+              "D": {
+                "calendar": {
+                  "2027-01-04": null
+                }
+              },
+              "E": {
+                "tariff": "extended"
+              }
+            },
+            "limits": {
+              "P2": [
+                30,
+                120,
+                240
+              ],
+              "P1": [
+                10,
+                30,
+                60
+              ],
+              "P3": [
+                60,
+                180,
+                360
+              ]
+            }
+          }
+        },
+        {
+          "version": 4,
+          "id": "x",
+          "events": [
+            {
+              "at": "2027-01-04T10:15",
+              "op": "reopen"
+            },
+            {
+              "at": "2027-01-04T10:40",
+              "op": "priority",
+              "priority": "P1"
+            }
+          ],
+          "as_of": "2027-01-04T11:00"
+        }
+      ],
+      "expected": [
+        {
+          "used": [
+            10,
+            20,
+            20
+          ],
+          "remaining": [
+            20,
+            100,
+            220
+          ],
+          "state": [
+            "done",
+            "done",
+            "done"
+          ],
+          "breached": [
+            false,
+            false,
+            false
+          ],
+          "team": "A",
+          "priority": "P2"
+        },
+        {
+          "used": [
+            10,
+            65,
+            65
+          ],
+          "remaining": [
+            20,
+            -35,
+            -5
+          ],
+          "state": [
+            "done",
+            "running",
+            "running"
+          ],
+          "breached": [
+            false,
+            true,
+            true
+          ],
+          "team": "A",
+          "priority": "P1"
+        }
+      ]
+    }
+  ],
+  "debt": [
+    {
+      "id": "debt-v4-01",
+      "name": "Оплата третьим лицом",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "pay",
+              "id": "P",
+              "client": "B",
+              "date": "2027-01-05",
+              "amount": 40,
+              "for": "A"
+            },
+            {
+              "op": "close",
+              "through": "2027-01-31"
+            }
+          ],
+          "as_of": "2027-01-31"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 60,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt-v4-02",
+      "name": "Закрытый январь",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "close",
+              "through": "2027-01-31"
+            }
+          ],
+          "as_of": "2027-01-31"
+        },
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "pay",
+              "id": "P",
+              "client": "A",
+              "date": "2027-01-05",
+              "amount": 40
+            }
+          ],
+          "as_of": "2027-01-31"
+        },
+        {
+          "version": 4,
+          "ops": [],
+          "as_of": "2027-02-01"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 100,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ]
+          ]
+        },
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 100,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ]
+          ]
+        },
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 60,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt-v4-03",
+      "name": "Взаимозачёт трёх сторон",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "invoice",
+              "id": "K",
+              "client": "C",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "invoice",
+              "id": "J",
+              "client": "B",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "offset",
+              "clients": [
+                "A",
+                "C",
+                "B"
+              ],
+              "id": "O",
+              "date": "2027-01-09",
+              "amount": 10
+            }
+          ],
+          "as_of": "2027-01-31"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 90,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            },
+            {
+              "current": 0,
+              "d1_30": 90,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "B"
+            },
+            {
+              "current": 0,
+              "d1_30": 90,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "C"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "J",
+              "B",
+              100
+            ],
+            [
+              "K",
+              "C",
+              100
+            ],
+            [
+              "O",
+              "A",
+              -10
+            ],
+            [
+              "O",
+              "B",
+              -10
+            ],
+            [
+              "O",
+              "C",
+              -10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt-v4-04",
+      "name": "Сторно акта",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "invoice",
+              "id": "K",
+              "client": "C",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "invoice",
+              "id": "J",
+              "client": "B",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "offset",
+              "clients": [
+                "A",
+                "C",
+                "B"
+              ],
+              "id": "O",
+              "date": "2027-01-09",
+              "amount": 10
+            },
+            {
+              "op": "reverse",
+              "id": "R",
+              "ref": "O",
+              "amount": 3,
+              "date": "2027-01-12"
+            }
+          ],
+          "as_of": "2027-01-31"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 93,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            },
+            {
+              "current": 0,
+              "d1_30": 93,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "B"
+            },
+            {
+              "current": 0,
+              "d1_30": 93,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "C"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "J",
+              "B",
+              100
+            ],
+            [
+              "K",
+              "C",
+              100
+            ],
+            [
+              "O",
+              "A",
+              -10
+            ],
+            [
+              "O",
+              "B",
+              -10
+            ],
+            [
+              "O",
+              "C",
+              -10
+            ],
+            [
+              "R",
+              "A",
+              3
+            ],
+            [
+              "R",
+              "B",
+              3
+            ],
+            [
+              "R",
+              "C",
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt-v4-05",
+      "name": "Сторно оплаты",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "pay",
+              "id": "P",
+              "client": "A",
+              "date": "2027-01-05",
+              "amount": 40
+            },
+            {
+              "op": "reverse",
+              "id": "R",
+              "ref": "P",
+              "amount": 15,
+              "date": "2027-01-12"
+            }
+          ],
+          "as_of": "2027-01-31"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 75,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ],
+            [
+              "R",
+              "A",
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt-v4-06",
+      "name": "Повторная доставка",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "pay",
+              "id": "P",
+              "client": "A",
+              "date": "2027-01-05",
+              "amount": 40
+            },
+            {
+              "op": "close",
+              "through": "2027-01-31"
+            }
+          ],
+          "as_of": "2027-01-31"
+        },
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "pay",
+              "id": "P",
+              "client": "A",
+              "date": "2027-01-05",
+              "amount": 40
+            },
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            }
+          ],
+          "as_of": "2027-02-01"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 60,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ]
+          ]
+        },
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 60,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt-v4-07",
+      "name": "Поздний счёт",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "close",
+              "through": "2027-01-31"
+            },
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            }
+          ],
+          "as_of": "2027-01-31"
+        },
+        {
+          "version": 4,
+          "ops": [],
+          "as_of": "2027-02-11"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [],
+          "trace": []
+        },
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 0,
+              "d31_60": 100,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt-v4-08",
+      "name": "Резерв до счёта",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "pay",
+              "id": "P",
+              "client": "A",
+              "date": "2027-01-05",
+              "amount": 40,
+              "invoice_id": "J"
+            },
+            {
+              "op": "invoice",
+              "id": "J",
+              "client": "A",
+              "amount": 20,
+              "due": "2027-02-28",
+              "date": "2027-02-01"
+            }
+          ],
+          "as_of": "2027-01-31"
+        },
+        {
+          "version": 4,
+          "ops": [],
+          "as_of": "2027-02-01"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 100,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 40,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ]
+          ]
+        },
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 80,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "J",
+              "A",
+              20
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt-v4-09",
+      "name": "Позднее сторно счёта",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "pay",
+              "id": "P",
+              "client": "A",
+              "date": "2027-01-05",
+              "amount": 40
+            },
+            {
+              "op": "close",
+              "through": "2027-01-31"
+            },
+            {
+              "op": "reverse",
+              "id": "R",
+              "ref": "I",
+              "amount": 80,
+              "date": "2027-01-12"
+            }
+          ],
+          "as_of": "2027-01-31"
+        },
+        {
+          "version": 4,
+          "ops": [],
+          "as_of": "2027-02-01"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 60,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ]
+          ]
+        },
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 0,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 20,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ],
+            [
+              "R",
+              "A",
+              -80
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt-v4-10",
+      "name": "Полное сторно по частям",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "reverse",
+              "id": "R",
+              "ref": "I",
+              "amount": 30,
+              "date": "2027-01-12"
+            },
+            {
+              "op": "reverse",
+              "id": "S",
+              "ref": "I",
+              "amount": 70,
+              "date": "2027-01-12"
+            }
+          ],
+          "as_of": "2027-01-31"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 0,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "R",
+              "A",
+              -30
+            ],
+            [
+              "S",
+              "A",
+              -70
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt-v4-11",
+      "name": "Два закрытия",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "close",
+              "through": "2027-01-31"
+            },
+            {
+              "op": "pay",
+              "id": "P",
+              "client": "A",
+              "date": "2027-01-05",
+              "amount": 40
+            },
+            {
+              "op": "close",
+              "through": "2027-02-28"
+            },
+            {
+              "op": "reverse",
+              "id": "R",
+              "ref": "P",
+              "amount": 20,
+              "date": "2027-01-12"
+            }
+          ],
+          "as_of": "2027-02-28"
+        },
+        {
+          "version": 4,
+          "ops": [],
+          "as_of": "2027-03-01"
+        },
+        {
+          "version": 4,
+          "ops": [],
+          "as_of": "2027-01-31"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 0,
+              "d31_60": 60,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ]
+          ]
+        },
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 0,
+              "d31_60": 80,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ],
+            [
+              "R",
+              "A",
+              20
+            ]
+          ]
+        },
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 100,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt-v4-12",
+      "name": "Аванс за другую компанию",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "pay",
+              "id": "P",
+              "client": "A",
+              "date": "2027-01-05",
+              "amount": 40,
+              "for": "B"
+            }
+          ],
+          "as_of": "2027-01-31"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 0,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 40,
+              "client": "B"
+            }
+          ],
+          "trace": [
+            [
+              "P",
+              "B",
+              -40
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt-v4-13",
+      "name": "Назначение важнее возраста",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "invoice",
+              "id": "J",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-02-02",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "pay",
+              "id": "P",
+              "client": "C",
+              "date": "2027-01-05",
+              "amount": 40,
+              "for": "A",
+              "invoice_id": "J"
+            }
+          ],
+          "as_of": "2027-01-31"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [
+            {
+              "current": 60,
+              "d1_30": 100,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "J",
+              "A",
+              100
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt-v4-14",
+      "name": "Частичный возврат после зачёта",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "invoice",
+              "id": "J",
+              "client": "B",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "offset",
+              "clients": [
+                "B",
+                "A"
+              ],
+              "id": "O",
+              "date": "2027-01-09",
+              "amount": 60
+            },
+            {
+              "op": "pay",
+              "id": "P",
+              "client": "A",
+              "date": "2027-01-05",
+              "amount": 70
+            },
+            {
+              "op": "reverse",
+              "id": "R",
+              "ref": "O",
+              "amount": 35,
+              "date": "2027-01-12"
+            }
+          ],
+          "as_of": "2027-01-31"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 5,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            },
+            {
+              "current": 0,
+              "d1_30": 75,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "B"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "J",
+              "B",
+              100
+            ],
+            [
+              "O",
+              "A",
+              -60
+            ],
+            [
+              "O",
+              "B",
+              -60
+            ],
+            [
+              "P",
+              "A",
+              -70
+            ],
+            [
+              "R",
+              "A",
+              35
+            ],
+            [
+              "R",
+              "B",
+              35
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt-v4-15",
+      "name": "Прошлый срез и срок",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "pay",
+              "id": "P",
+              "client": "A",
+              "date": "2027-01-05",
+              "amount": 40
+            },
+            {
+              "op": "reverse",
+              "id": "R",
+              "ref": "P",
+              "amount": 10,
+              "date": "2027-01-12"
+            }
+          ],
+          "as_of": "2027-01-10"
+        },
+        {
+          "version": 4,
+          "ops": [],
+          "as_of": "2027-03-12"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [
+            {
+              "current": 60,
+              "d1_30": 0,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ]
+          ]
+        },
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 0,
+              "d31_60": 0,
+              "d61_plus": 70,
+              "advance": 0,
+              "client": "A"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ],
+            [
+              "R",
+              "A",
+              10
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debt-v4-16",
+      "name": "Исправление контрагента",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "ops": [
+            {
+              "op": "invoice",
+              "id": "I",
+              "client": "A",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "invoice",
+              "id": "J",
+              "client": "B",
+              "amount": 100,
+              "due": "2027-01-10",
+              "date": "2027-01-01"
+            },
+            {
+              "op": "pay",
+              "id": "P",
+              "client": "A",
+              "date": "2027-01-05",
+              "amount": 40
+            },
+            {
+              "op": "close",
+              "through": "2027-01-31"
+            },
+            {
+              "op": "reverse",
+              "id": "R",
+              "ref": "P",
+              "amount": 40,
+              "date": "2027-01-12"
+            },
+            {
+              "op": "pay",
+              "id": "Q",
+              "client": "A",
+              "date": "2027-01-05",
+              "amount": 40,
+              "for": "B"
+            }
+          ],
+          "as_of": "2027-01-31"
+        },
+        {
+          "version": 4,
+          "ops": [],
+          "as_of": "2027-02-01"
+        }
+      ],
+      "expected": [
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 60,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            },
+            {
+              "current": 0,
+              "d1_30": 100,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "B"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "J",
+              "B",
+              100
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ]
+          ]
+        },
+        {
+          "rows": [
+            {
+              "current": 0,
+              "d1_30": 100,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "A"
+            },
+            {
+              "current": 0,
+              "d1_30": 60,
+              "d31_60": 0,
+              "d61_plus": 0,
+              "advance": 0,
+              "client": "B"
+            }
+          ],
+          "trace": [
+            [
+              "I",
+              "A",
+              100
+            ],
+            [
+              "J",
+              "B",
+              100
+            ],
+            [
+              "P",
+              "A",
+              -40
+            ],
+            [
+              "Q",
+              "B",
+              -40
+            ],
+            [
+              "R",
+              "A",
+              40
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "sync": [
+    {
+      "id": "sync-v4-01",
+      "name": "Автономные изменения",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [
+            {
+              "key": "h",
+              "id": "n",
+              "set": {
+                "title": "T"
+              },
+              "seen": []
+            },
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            }
+          ],
+          "ops": []
+        }
+      ],
+      "expected": [
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "X"
+                ],
+                "title": [
+                  "T"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "h",
+              "id": "n",
+              "set": {
+                "title": "T"
+              },
+              "seen": []
+            }
+          ]
+        }
+      ],
+      "legacy": 0
+    },
+    {
+      "id": "sync-v4-02",
+      "name": "Конфликт одного поля",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": []
+            },
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            }
+          ],
+          "ops": []
+        }
+      ],
+      "expected": [
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "X",
+                  "Y"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": []
+            }
+          ]
+        }
+      ],
+      "legacy": 0
+    },
+    {
+      "id": "sync-v4-03",
+      "name": "Разрешение конфликта",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": []
+            },
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            }
+          ],
+          "ops": [
+            {
+              "key": "c",
+              "id": "n",
+              "set": {
+                "text": "Z"
+              }
+            }
+          ]
+        },
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": []
+            }
+          ],
+          "ops": []
+        }
+      ],
+      "expected": [
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "Z"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": []
+            },
+            {
+              "key": "c",
+              "id": "n",
+              "set": {
+                "text": "Z"
+              },
+              "seen": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        },
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "Z"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": []
+            },
+            {
+              "key": "c",
+              "id": "n",
+              "set": {
+                "text": "Z"
+              },
+              "seen": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        }
+      ],
+      "legacy": 0
+    },
+    {
+      "id": "sync-v4-04",
+      "name": "Удаление и параллельная правка",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [
+            {
+              "key": "f",
+              "id": "n",
+              "delete": true,
+              "seen": []
+            },
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            }
+          ],
+          "ops": []
+        }
+      ],
+      "expected": [
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  null,
+                  "X"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "f",
+              "id": "n",
+              "delete": true,
+              "seen": []
+            }
+          ]
+        }
+      ],
+      "legacy": 0
+    },
+    {
+      "id": "sync-v4-05",
+      "name": "Конфликт одинакового текста",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [
+            {
+              "key": "z",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "z",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            }
+          ],
+          "ops": []
+        },
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [],
+          "ops": [
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              }
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "X"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "z",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            }
+          ]
+        },
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "Y"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": [
+                "a",
+                "z"
+              ]
+            },
+            {
+              "key": "z",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            }
+          ]
+        }
+      ],
+      "legacy": 0
+    },
+    {
+      "id": "sync-v4-06",
+      "name": "Зависимость приходит позже",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": [
+                "a"
+              ]
+            }
+          ],
+          "ops": []
+        },
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [],
+          "ops": [
+            {
+              "key": "c",
+              "id": "n",
+              "set": {
+                "text": "Z"
+              }
+            }
+          ]
+        },
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            }
+          ],
+          "ops": []
+        }
+      ],
+      "expected": [
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "Y"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": [
+                "a"
+              ]
+            }
+          ]
+        },
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "Z"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": [
+                "a"
+              ]
+            },
+            {
+              "key": "c",
+              "id": "n",
+              "set": {
+                "text": "Z"
+              },
+              "seen": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        },
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "Z"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": [
+                "a"
+              ]
+            },
+            {
+              "key": "c",
+              "id": "n",
+              "set": {
+                "text": "Z"
+              },
+              "seen": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        }
+      ],
+      "legacy": 0
+    },
+    {
+      "id": "sync-v4-07",
+      "name": "Удаление, повтор, восстановление",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            }
+          ],
+          "ops": [
+            {
+              "key": "f",
+              "id": "n",
+              "delete": true
+            }
+          ]
+        },
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            }
+          ],
+          "ops": []
+        },
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [],
+          "ops": [
+            {
+              "key": "h",
+              "id": "n",
+              "set": {
+                "title": "T"
+              }
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "records": [],
+          "deleted": [
+            "n"
+          ],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "f",
+              "id": "n",
+              "delete": true,
+              "seen": [
+                "a"
+              ]
+            }
+          ]
+        },
+        {
+          "records": [],
+          "deleted": [
+            "n"
+          ],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "f",
+              "id": "n",
+              "delete": true,
+              "seen": [
+                "a"
+              ]
+            }
+          ]
+        },
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "title": [
+                  "T"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "f",
+              "id": "n",
+              "delete": true,
+              "seen": [
+                "a"
+              ]
+            },
+            {
+              "key": "h",
+              "id": "n",
+              "set": {
+                "title": "T"
+              },
+              "seen": [
+                "a",
+                "f"
+              ]
+            }
+          ]
+        }
+      ],
+      "legacy": 0
+    },
+    {
+      "id": "sync-v4-08",
+      "name": "Другой объект",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [],
+          "ops": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              }
+            },
+            {
+              "key": "d",
+              "id": "j",
+              "set": {
+                "text": "D"
+              }
+            },
+            {
+              "key": "h",
+              "id": "n",
+              "set": {
+                "title": "T"
+              }
+            }
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "records": [
+            {
+              "id": "j",
+              "fields": {
+                "text": [
+                  "D"
+                ]
+              }
+            },
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "X"
+                ],
+                "title": [
+                  "T"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "d",
+              "id": "j",
+              "set": {
+                "text": "D"
+              },
+              "seen": []
+            },
+            {
+              "key": "h",
+              "id": "n",
+              "set": {
+                "title": "T"
+              },
+              "seen": [
+                "a"
+              ]
+            }
+          ]
+        }
+      ],
+      "legacy": 0
+    },
+    {
+      "id": "sync-v4-09",
+      "name": "Слияние через третий узел",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [],
+          "ops": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              }
+            }
+          ]
+        },
+        {
+          "version": 4,
+          "node": "B",
+          "receive": [],
+          "ops": [
+            {
+              "key": "h",
+              "id": "n",
+              "set": {
+                "title": "T"
+              }
+            }
+          ]
+        },
+        {
+          "version": 4,
+          "node": "C",
+          "receive": [
+            "$1",
+            "$0"
+          ],
+          "ops": []
+        },
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [
+            "$2"
+          ],
+          "ops": []
+        },
+        {
+          "version": 4,
+          "node": "B",
+          "receive": [
+            "$2"
+          ],
+          "ops": []
+        }
+      ],
+      "expected": [
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "X"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            }
+          ]
+        },
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "title": [
+                  "T"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "h",
+              "id": "n",
+              "set": {
+                "title": "T"
+              },
+              "seen": []
+            }
+          ]
+        },
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "X"
+                ],
+                "title": [
+                  "T"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "h",
+              "id": "n",
+              "set": {
+                "title": "T"
+              },
+              "seen": []
+            }
+          ]
+        },
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "X"
+                ],
+                "title": [
+                  "T"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "h",
+              "id": "n",
+              "set": {
+                "title": "T"
+              },
+              "seen": []
+            }
+          ]
+        },
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "X"
+                ],
+                "title": [
+                  "T"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "h",
+              "id": "n",
+              "set": {
+                "title": "T"
+              },
+              "seen": []
+            }
+          ]
+        }
+      ],
+      "legacy": 0
+    },
+    {
+      "id": "sync-v4-10",
+      "name": "Три узла и разрешение",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [],
+          "ops": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              }
+            }
+          ]
+        },
+        {
+          "version": 4,
+          "node": "B",
+          "receive": [],
+          "ops": [
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              }
+            }
+          ]
+        },
+        {
+          "version": 4,
+          "node": "C",
+          "receive": [
+            "$0",
+            "$1"
+          ],
+          "ops": []
+        },
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [
+            "$2"
+          ],
+          "ops": [
+            {
+              "key": "c",
+              "id": "n",
+              "set": {
+                "text": "Z"
+              }
+            }
+          ]
+        },
+        {
+          "version": 4,
+          "node": "B",
+          "receive": [
+            "$3"
+          ],
+          "ops": []
+        },
+        {
+          "version": 4,
+          "node": "C",
+          "receive": [
+            "$3"
+          ],
+          "ops": []
+        }
+      ],
+      "expected": [
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "X"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            }
+          ]
+        },
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "Y"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": []
+            }
+          ]
+        },
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "X",
+                  "Y"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": []
+            }
+          ]
+        },
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "Z"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": []
+            },
+            {
+              "key": "c",
+              "id": "n",
+              "set": {
+                "text": "Z"
+              },
+              "seen": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        },
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "Z"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": []
+            },
+            {
+              "key": "c",
+              "id": "n",
+              "set": {
+                "text": "Z"
+              },
+              "seen": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        },
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "Z"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": []
+            },
+            {
+              "key": "c",
+              "id": "n",
+              "set": {
+                "text": "Z"
+              },
+              "seen": [
+                "a",
+                "b"
+              ]
+            }
+          ]
+        }
+      ],
+      "legacy": 0
+    },
+    {
+      "id": "sync-v4-11",
+      "name": "Независимые изменения двух полей",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": [
+                "a"
+              ]
+            },
+            {
+              "key": "d",
+              "id": "n",
+              "set": {
+                "title": "K"
+              },
+              "seen": [
+                "a"
+              ]
+            },
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X",
+                "title": "T"
+              },
+              "seen": []
+            }
+          ],
+          "ops": []
+        }
+      ],
+      "expected": [
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "Y"
+                ],
+                "title": [
+                  "K"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "a",
+              "id": "n",
+              "set": {
+                "text": "X",
+                "title": "T"
+              },
+              "seen": []
+            },
+            {
+              "key": "b",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": [
+                "a"
+              ]
+            },
+            {
+              "key": "d",
+              "id": "n",
+              "set": {
+                "title": "K"
+              },
+              "seen": [
+                "a"
+              ]
+            }
+          ]
+        }
+      ],
+      "legacy": 0
+    },
+    {
+      "id": "sync-v4-12",
+      "name": "Миграция несданной правки",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 3,
+          "events": [
+            {
+              "id": "n",
+              "text": "X",
+              "rev": 1,
+              "seq": 1,
+              "eid": "E1"
+            }
+          ],
+          "ops": [],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "version": 3,
+          "events": [],
+          "ops": [
+            {
+              "op": "edit",
+              "id": "n",
+              "text": "Y"
+            }
+          ],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [],
+          "ops": [],
+          "final": {
+            "cursor": 1,
+            "records": [
+              {
+                "id": "n",
+                "text": "X",
+                "rev": 1
+              }
+            ]
+          }
+        }
+      ],
+      "expected": [
+        null,
+        null,
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "Y"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "base/n",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "local/A/n",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": [
+                "base/n"
+              ]
+            }
+          ]
+        }
+      ],
+      "legacy": 2
+    },
+    {
+      "id": "sync-v4-13",
+      "name": "Миграция конфликта",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 3,
+          "events": [
+            {
+              "id": "n",
+              "text": "X",
+              "rev": 1,
+              "seq": 1,
+              "eid": "E1"
+            }
+          ],
+          "ops": [],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "version": 3,
+          "events": [
+            {
+              "id": "n",
+              "text": "Z",
+              "rev": 2,
+              "seq": 2,
+              "eid": "E2"
+            }
+          ],
+          "ops": [
+            {
+              "op": "edit",
+              "id": "n",
+              "text": "Y"
+            }
+          ],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [],
+          "ops": [],
+          "final": {
+            "cursor": 2,
+            "records": [
+              {
+                "id": "n",
+                "text": "Z",
+                "rev": 2
+              }
+            ]
+          }
+        }
+      ],
+      "expected": [
+        null,
+        null,
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "Y",
+                  "Z"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "base/n",
+              "id": "n",
+              "set": {
+                "text": "Z"
+              },
+              "seen": []
+            },
+            {
+              "key": "local/A/n",
+              "id": "n",
+              "set": {
+                "text": "Y"
+              },
+              "seen": []
+            }
+          ]
+        }
+      ],
+      "legacy": 2
+    },
+    {
+      "id": "sync-v4-14",
+      "name": "Потерянный ответ перед переходом",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 3,
+          "events": [],
+          "ops": [
+            {
+              "op": "add",
+              "id": "n",
+              "text": "X"
+            }
+          ],
+          "limit": 1,
+          "lose_ack": true
+        },
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [],
+          "ops": [],
+          "final": {
+            "cursor": 1,
+            "records": [
+              {
+                "id": "n",
+                "text": "X",
+                "rev": 1
+              }
+            ]
+          }
+        }
+      ],
+      "expected": [
+        null,
+        {
+          "records": [
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "X"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "base/n",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            }
+          ]
+        }
+      ],
+      "legacy": 1
+    },
+    {
+      "id": "sync-v4-15",
+      "name": "Разрыв и локальное добавление",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 3,
+          "events": [
+            {
+              "id": "k",
+              "text": "K",
+              "rev": 1,
+              "seq": 2,
+              "eid": "E2"
+            }
+          ],
+          "ops": [
+            {
+              "op": "add",
+              "id": "n",
+              "text": "X"
+            }
+          ],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [],
+          "ops": [],
+          "final": {
+            "cursor": 2,
+            "records": [
+              {
+                "id": "k",
+                "rev": 1,
+                "text": "K"
+              }
+            ]
+          }
+        }
+      ],
+      "expected": [
+        null,
+        {
+          "records": [
+            {
+              "id": "k",
+              "fields": {
+                "text": [
+                  "K"
+                ]
+              }
+            },
+            {
+              "id": "n",
+              "fields": {
+                "text": [
+                  "X"
+                ]
+              }
+            }
+          ],
+          "deleted": [],
+          "send": [
+            {
+              "key": "base/k",
+              "id": "k",
+              "set": {
+                "text": "K"
+              },
+              "seen": []
+            },
+            {
+              "key": "local/A/n",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            }
+          ]
+        }
+      ],
+      "legacy": 1
+    },
+    {
+      "id": "sync-v4-16",
+      "name": "Миграция удаления",
+      "core": true,
+      "critical": true,
+      "input": [
+        {
+          "version": 3,
+          "events": [
+            {
+              "id": "n",
+              "text": "X",
+              "rev": 1,
+              "seq": 1,
+              "eid": "E1"
+            }
+          ],
+          "ops": [],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "version": 3,
+          "events": [],
+          "ops": [
+            {
+              "op": "delete",
+              "id": "n"
+            }
+          ],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "version": 4,
+          "node": "A",
+          "receive": [],
+          "ops": [],
+          "final": {
+            "cursor": 1,
+            "records": [
+              {
+                "id": "n",
+                "text": "X",
+                "rev": 1
+              }
+            ]
+          }
+        }
+      ],
+      "expected": [
+        null,
+        null,
+        {
+          "records": [],
+          "deleted": [
+            "n"
+          ],
+          "send": [
+            {
+              "key": "base/n",
+              "id": "n",
+              "set": {
+                "text": "X"
+              },
+              "seen": []
+            },
+            {
+              "key": "local/A/n",
+              "id": "n",
+              "delete": true,
+              "seen": [
+                "base/n"
+              ]
+            }
+          ]
+        }
+      ],
+      "legacy": 2
+    }
+  ]
+}

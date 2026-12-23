@@ -1,5 +1,7 @@
 # Проведение испытаний
 
+Для повторной проверки опубликованных решений используйте [инструкцию к проверкам](checks/README.md). Ниже описан контроллер для новых запусков исходных задач I этапа.
+
 ## Подготовка
 
 Linux x86-64, Python 3.12 и локальный Docker с BuildKit. Для недоверенного кода используйте отдельную одноразовую машину. Контейнеры разделяют ядро хоста.
@@ -14,11 +16,13 @@ python3 tools/bench.py plan
 
 ## Техническая проверка
 
-Для обоих режимов запуска нужен закрытый файл организатора `cases.json`. Каждый запуск серии требует нового каталога результатов вне репозитория.
+Контроллер ожидает файл сценариев и новый каталог результатов за пределами рабочей копии. Скопируйте опубликованный набор первого этапа в отдельную папку. Сценарии уже доступны читателям, что нужно учитывать при последующих испытаниях.
 
 ```sh
-python3 tools/bench.py smoke --cases ../spec-lab-private/cases.json \
-  --results ../spec-lab-private/check
+mkdir -p ../pilot-checks
+cp checks/cases.json ../pilot-checks/cases.json
+python3 tools/bench.py smoke --cases ../pilot-checks/cases.json \
+  --results ../pilot-checks/check
 ```
 
 Работает настоящий Codex CLI. Вместо обращения к модели локальный имитатор отдаёт команду записать заведомо неверную программу и завершить работу. Контроллер сверяет тестовые счётчики и проверяет, что приёмка отклонила программу во всех восьми сценариях. Успех обозначен `offline_verified`. По этому режиму нельзя судить о качестве разработки или стоимости.
@@ -31,7 +35,7 @@ python3 tools/bench.py smoke --cases ../spec-lab-private/cases.json \
 codex login status
 python3 tools/bench.py subscription --task sla --method brief --repeat 1 \
   --model gpt-5.5 --effort medium --timeout 360 --max-requests 20 --max-tokens 80000 \
-  --cases ../spec-lab-private/cases.json --results ../spec-lab-private/sla-brief
+  --cases ../pilot-checks/cases.json --results ../pilot-checks/sla-brief
 ```
 
 Контроллер открывает одну временную сессию без доступа к окружению хоста. Инструмент `project_shell` передаёт команды в одноразовый контейнер. Остальная приёмка та же. Ограничение `--max-requests` здесь задаёт число команд в контейнере. Порог токенов проверяется по уведомлениям о накопленном расходе и может быть превышен последним запросом.
@@ -47,7 +51,7 @@ python3 tools/bench.py subscription --task sla --method brief --repeat 1 \
 ```sh
 python3 tools/bench.py live --task sla --repeat 1 --model "${MODEL:?}" \
   --effort medium --timeout 1200 --max-requests 60 --max-tokens 500000 \
-  --cases ../spec-lab-private/cases.json --results ../spec-lab-private/sla-1
+  --cases ../pilot-checks/cases.json --results ../pilot-checks/sla-1
 ```
 
 Порядок первого повтора — R02 brief, R03 speckit, R04 openspec, R12 text. Фильтр `--method text` оставит один вариант. Для всех 36 испытаний используйте `--task all --repeat all`.

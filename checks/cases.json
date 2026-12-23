@@ -1,0 +1,1087 @@
+{
+  "sla": [
+    {
+      "id": "sla-01",
+      "input": [
+        {
+          "start": "2027-01-04T10:12",
+          "minutes": 38,
+          "holidays": []
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-04T10:50"
+        }
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "sla-02",
+      "input": [
+        {
+          "start": "2027-01-04T08:30",
+          "minutes": 45,
+          "holidays": []
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-04T09:45"
+        }
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "sla-03",
+      "input": [
+        {
+          "start": "2027-01-09T14:00",
+          "minutes": 60,
+          "holidays": []
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-11T10:00"
+        }
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "sla-04",
+      "input": [
+        {
+          "start": "2027-01-08T17:55",
+          "minutes": 15,
+          "holidays": []
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-11T09:10"
+        }
+      ],
+      "core": true,
+      "critical": true
+    },
+    {
+      "id": "sla-05",
+      "input": [
+        {
+          "start": "2027-01-07T17:59",
+          "minutes": 2,
+          "holidays": [
+            "2027-01-08",
+            "2027-01-11"
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-12T09:01"
+        }
+      ],
+      "core": true,
+      "critical": true
+    },
+    {
+      "id": "sla-06",
+      "input": [
+        {
+          "start": "2027-01-04T09:00",
+          "minutes": 540,
+          "holidays": []
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-04T18:00"
+        }
+      ],
+      "core": false,
+      "critical": false
+    },
+    {
+      "id": "sla-07",
+      "input": [
+        {
+          "start": "2027-01-04T18:00",
+          "minutes": 1,
+          "holidays": []
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-05T09:01"
+        }
+      ],
+      "core": false,
+      "critical": false
+    },
+    {
+      "id": "sla-08",
+      "input": [
+        {
+          "start": "2027-01-04T09:00",
+          "minutes": 1081,
+          "holidays": []
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-06T09:01"
+        }
+      ],
+      "core": true,
+      "critical": false
+    }
+  ],
+  "debt": [
+    {
+      "id": "debt-01",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [],
+          "payments": []
+        }
+      ],
+      "expected": [
+        []
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "debt-02",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-02-20",
+              "amount": 325,
+              "id": "a"
+            }
+          ],
+          "payments": [
+            {
+              "client": "A",
+              "date": "2027-01-30",
+              "id": "p",
+              "amount": 25
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 0,
+            "d1_30": 300,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "debt-03",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-03-10",
+              "amount": 200,
+              "id": "n"
+            },
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2026-12-30",
+              "amount": 100,
+              "id": "o"
+            }
+          ],
+          "payments": [
+            {
+              "client": "A",
+              "date": "2027-01-30",
+              "id": "p",
+              "amount": 140
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 160,
+            "d1_30": 0,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "core": true,
+      "critical": true
+    },
+    {
+      "id": "debt-04",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-03-02",
+              "amount": 1,
+              "id": "a"
+            },
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-01-31",
+              "amount": 2,
+              "id": "b"
+            },
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-01-30",
+              "amount": 4,
+              "id": "c"
+            },
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-01-01",
+              "amount": 8,
+              "id": "d"
+            },
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2026-12-31",
+              "amount": 16,
+              "id": "e"
+            }
+          ],
+          "payments": []
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 1,
+            "d1_30": 2,
+            "d31_60": 12,
+            "d61_plus": 16,
+            "advance": 0
+          }
+        ]
+      ],
+      "core": false,
+      "critical": false
+    },
+    {
+      "id": "debt-05",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [
+            {
+              "client": "B",
+              "issued": "2026-10-10",
+              "due": "2027-03-01",
+              "amount": 80,
+              "id": "x"
+            }
+          ],
+          "payments": [
+            {
+              "client": "A",
+              "date": "2027-01-30",
+              "id": "p",
+              "amount": 90
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 0,
+            "d1_30": 0,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 90
+          },
+          {
+            "client": "B",
+            "current": 0,
+            "d1_30": 80,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "core": true,
+      "critical": true
+    },
+    {
+      "id": "debt-06",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [
+            {
+              "client": "A",
+              "issued": "2027-03-03",
+              "due": "2027-03-03",
+              "amount": 25,
+              "id": "a"
+            },
+            {
+              "client": "B",
+              "issued": "2026-10-10",
+              "due": "2027-03-07",
+              "amount": 90,
+              "id": "b"
+            }
+          ],
+          "payments": [
+            {
+              "client": "B",
+              "date": "2027-03-03",
+              "id": "c",
+              "amount": 90
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "B",
+            "current": 90,
+            "d1_30": 0,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "core": false,
+      "critical": false
+    },
+    {
+      "id": "debt-07",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-03-02",
+              "amount": 90,
+              "id": "a"
+            },
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-03-02",
+              "amount": 90,
+              "id": "a"
+            }
+          ],
+          "payments": [
+            {
+              "client": "A",
+              "date": "2027-01-30",
+              "id": "a",
+              "amount": 100
+            },
+            {
+              "client": "A",
+              "date": "2027-01-30",
+              "id": "a",
+              "amount": 100
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 0,
+            "d1_30": 0,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 10
+          }
+        ]
+      ],
+      "core": false,
+      "critical": true
+    },
+    {
+      "id": "debt-08",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [
+            {
+              "client": "A",
+              "issued": "2027-02-27",
+              "due": "2027-03-02",
+              "amount": 90,
+              "id": "a"
+            }
+          ],
+          "payments": [
+            {
+              "client": "A",
+              "date": "2027-01-30",
+              "id": "p",
+              "amount": 90
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 0,
+            "d1_30": 0,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "core": false,
+      "critical": false
+    }
+  ],
+  "sync": [
+    {
+      "id": "sync-01",
+      "input": [
+        {
+          "add": [],
+          "remote": [],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [],
+          "confirmed": [],
+          "pending": [],
+          "conflict": []
+        }
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "sync-02",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "remote": [],
+          "limit": 2,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            "a",
+            "b"
+          ],
+          "confirmed": [
+            "a",
+            "b"
+          ],
+          "pending": [
+            "c"
+          ],
+          "conflict": []
+        }
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "sync-03",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            },
+            {
+              "id": "d",
+              "text": "Текст d"
+            },
+            {
+              "id": "e",
+              "text": "Текст e"
+            }
+          ],
+          "remote": [],
+          "limit": 3,
+          "lose_ack": true
+        },
+        {
+          "add": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "add": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            },
+            {
+              "id": "d",
+              "text": "Текст d"
+            },
+            {
+              "id": "e",
+              "text": "Текст e"
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            "a",
+            "b",
+            "c"
+          ],
+          "confirmed": [
+            "a",
+            "b"
+          ],
+          "pending": [
+            "c",
+            "d",
+            "e"
+          ],
+          "conflict": []
+        },
+        {
+          "sent": [
+            "d",
+            "e"
+          ],
+          "confirmed": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ],
+          "pending": [],
+          "conflict": []
+        },
+        {
+          "sent": [],
+          "confirmed": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ],
+          "pending": [],
+          "conflict": []
+        }
+      ],
+      "core": true,
+      "critical": true
+    },
+    {
+      "id": "sync-04",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст A"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [],
+          "confirmed": [
+            "b"
+          ],
+          "pending": [],
+          "conflict": [
+            "a"
+          ]
+        }
+      ],
+      "core": true,
+      "critical": true
+    },
+    {
+      "id": "sync-05",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст A"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "add": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "add": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "limit": 1,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [],
+          "confirmed": [
+            "c"
+          ],
+          "pending": [
+            "b"
+          ],
+          "conflict": [
+            "a"
+          ]
+        },
+        {
+          "sent": [],
+          "confirmed": [
+            "a",
+            "c"
+          ],
+          "pending": [
+            "b"
+          ],
+          "conflict": []
+        },
+        {
+          "sent": [
+            "b"
+          ],
+          "confirmed": [
+            "a",
+            "b",
+            "c"
+          ],
+          "pending": [],
+          "conflict": []
+        }
+      ],
+      "core": false,
+      "critical": false
+    },
+    {
+      "id": "sync-06",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            }
+          ],
+          "remote": [
+            {
+              "id": "x",
+              "text": "Текст x"
+            }
+          ],
+          "limit": 1,
+          "lose_ack": false
+        },
+        {
+          "add": [
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "remote": [
+            {
+              "id": "b",
+              "text": "Текст b"
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            "b"
+          ],
+          "confirmed": [
+            "b"
+          ],
+          "pending": [
+            "a"
+          ],
+          "conflict": []
+        },
+        {
+          "sent": [
+            "a",
+            "c"
+          ],
+          "confirmed": [
+            "b",
+            "a",
+            "c"
+          ],
+          "pending": [],
+          "conflict": []
+        }
+      ],
+      "core": false,
+      "critical": true
+    },
+    {
+      "id": "sync-07",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            }
+          ],
+          "remote": [
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "limit": 1,
+          "lose_ack": true
+        },
+        {
+          "add": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "limit": 1,
+          "lose_ack": true
+        },
+        {
+          "add": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "limit": 1,
+          "lose_ack": true
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            "a"
+          ],
+          "confirmed": [
+            "c"
+          ],
+          "pending": [
+            "a",
+            "b"
+          ],
+          "conflict": []
+        },
+        {
+          "sent": [
+            "b"
+          ],
+          "confirmed": [
+            "a",
+            "c"
+          ],
+          "pending": [
+            "b"
+          ],
+          "conflict": []
+        },
+        {
+          "sent": [],
+          "confirmed": [
+            "a",
+            "c",
+            "b"
+          ],
+          "pending": [],
+          "conflict": []
+        }
+      ],
+      "core": false,
+      "critical": true
+    },
+    {
+      "id": "sync-08",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "z",
+              "text": "Текст z"
+            },
+            {
+              "id": "x",
+              "text": "Текст x"
+            }
+          ],
+          "remote": [],
+          "limit": 0,
+          "lose_ack": true
+        },
+        {
+          "add": [],
+          "remote": [],
+          "limit": 1,
+          "lose_ack": false
+        },
+        {
+          "add": [],
+          "remote": [
+            {
+              "id": "z",
+              "text": "Текст z"
+            }
+          ],
+          "limit": 1,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [],
+          "confirmed": [],
+          "pending": [
+            "z",
+            "x"
+          ],
+          "conflict": []
+        },
+        {
+          "sent": [
+            "z"
+          ],
+          "confirmed": [
+            "z"
+          ],
+          "pending": [
+            "x"
+          ],
+          "conflict": []
+        },
+        {
+          "sent": [
+            "x"
+          ],
+          "confirmed": [
+            "z",
+            "x"
+          ],
+          "pending": [],
+          "conflict": []
+        }
+      ],
+      "core": false,
+      "critical": false
+    }
+  ]
+}

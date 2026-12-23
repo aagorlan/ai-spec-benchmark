@@ -1,0 +1,535 @@
+{
+  "R08": {
+    "today": [
+      [
+        "main.py",
+        "days <= 0",
+        "days < 0"
+      ]
+    ],
+    "30": [
+      [
+        "main.py",
+        "days <= 30",
+        "days < 30"
+      ]
+    ],
+    "60": [
+      [
+        "main.py",
+        "days <= 60",
+        "days < 60"
+      ]
+    ],
+    "priority": [
+      [
+        "main.py",
+        "key=itemgetter(\"due\", \"id\")",
+        "key=itemgetter(\"due\", \"id\"),reverse=True"
+      ]
+    ],
+    "payment": [
+      [
+        "main.py",
+        "if document[date_field] <= as_of",
+        "if not (date_field==\"date\" and document[date_field]==as_of) and document[date_field] <= as_of"
+      ]
+    ],
+    "advance": [
+      [
+        "main.py",
+        "**balances[client]}",
+        "**balances[client], \"advance\":0}"
+      ]
+    ]
+  },
+  "R07": {
+    "zero": [
+      [
+        "main.py",
+        "max(0, request",
+        "max(1, request"
+      ]
+    ],
+    "ack": [
+      [
+        "main.py",
+        "sent[:-1]",
+        "sent[1:]"
+      ],
+      [
+        "main.py",
+        "ready[len(acknowledged):]",
+        "[k for k in ready if k not in acknowledged]"
+      ]
+    ],
+    "conflict": [
+      [
+        "main.py",
+        "conflict.append(key)",
+        "confirmed.append(key)"
+      ]
+    ],
+    "order": [
+      [
+        "main.py",
+        "\"sent\": sent,",
+        "\"sent\": sorted(sent),"
+      ]
+    ],
+    "persist": [
+      [
+        "main.py",
+        "notes = load_notes()",
+        "notes = {}"
+      ]
+    ],
+    "match": [
+      [
+        "main.py",
+        "confirmed.append(key)",
+        "conflict.append(key)"
+      ]
+    ]
+  },
+  "R05": {
+    "zero": [
+      [
+        "main.py",
+        "missing[:limit]",
+        "missing[:max(1,limit)]"
+      ]
+    ],
+    "ack": [
+      [
+        "main.py",
+        "sent[:-1]",
+        "sent[1:]"
+      ]
+    ],
+    "conflict": [
+      [
+        "main.py",
+        "else \"conflict\"",
+        "else \"confirmed\""
+      ]
+    ],
+    "order": [
+      [
+        "main.py",
+        "\"sent\": sent,",
+        "\"sent\": sorted(sent),"
+      ]
+    ],
+    "persist": [
+      [
+        "main.py",
+        "notes = load_notes()",
+        "notes = {}"
+      ]
+    ],
+    "match": [
+      [
+        "main.py",
+        "\"confirmed\" if remote",
+        "\"conflict\" if remote"
+      ]
+    ]
+  },
+  "R01": {
+    "today": [
+      [
+        "main.py",
+        "days <= 0",
+        "days < 0"
+      ]
+    ],
+    "30": [
+      [
+        "main.py",
+        "days <= 30",
+        "days < 30"
+      ]
+    ],
+    "60": [
+      [
+        "main.py",
+        "days <= 60",
+        "days < 60"
+      ]
+    ],
+    "priority": [
+      [
+        "main.py",
+        "reversed(BUCKETS)",
+        "BUCKETS"
+      ]
+    ],
+    "payment": [
+      [
+        "main.py",
+        "<= as_of",
+        "< as_of"
+      ]
+    ],
+    "advance": [
+      [
+        "main.py",
+        "rows.append",
+        "amounts[\"advance\"]=0\n        rows.append"
+      ]
+    ]
+  },
+  "R10": {
+    "today": [
+      [
+        "main.py",
+        "days <= 0",
+        "days < 0"
+      ]
+    ],
+    "30": [
+      [
+        "main.py",
+        "days <= 30",
+        "days < 30"
+      ]
+    ],
+    "60": [
+      [
+        "main.py",
+        "days <= 60",
+        "days < 60"
+      ]
+    ],
+    "priority": [
+      [
+        "main.py",
+        "key=itemgetter(\"due\", \"id\")",
+        "key=itemgetter(\"due\", \"id\"),reverse=True"
+      ]
+    ],
+    "payment": [
+      [
+        "main.py",
+        "if document[date_field] <= as_of",
+        "if not (date_field==\"date\" and document[date_field]==as_of) and document[date_field] <= as_of"
+      ]
+    ],
+    "advance": [
+      [
+        "main.py",
+        "row[\"advance\"] = available",
+        "row[\"advance\"] = 0"
+      ]
+    ]
+  },
+  "R09": {
+    "zero": [
+      [
+        "main.py",
+        "missing[:limit]",
+        "missing[:max(1,limit)]"
+      ]
+    ],
+    "ack": [
+      [
+        "main.py",
+        "sent[:-1]",
+        "sent[1:]"
+      ]
+    ],
+    "conflict": [
+      [
+        "main.py",
+        "else \"conflict\"",
+        "else \"confirmed\""
+      ]
+    ],
+    "order": [
+      [
+        "main.py",
+        "\"sent\": sent,",
+        "\"sent\": sorted(sent),"
+      ]
+    ],
+    "persist": [
+      [
+        "main.py",
+        "if STATE.exists():",
+        "if False:"
+      ]
+    ],
+    "match": [
+      [
+        "main.py",
+        "\"confirmed\" if remote",
+        "\"conflict\" if remote"
+      ]
+    ]
+  },
+  "R06": {
+    "today": [
+      [
+        "main.py",
+        "days <= 0",
+        "days < 0"
+      ]
+    ],
+    "30": [
+      [
+        "main.py",
+        "days <= 30",
+        "days < 30"
+      ]
+    ],
+    "60": [
+      [
+        "main.py",
+        "days <= 60",
+        "days < 60"
+      ]
+    ],
+    "priority": [
+      [
+        "main.py",
+        "key=itemgetter(\"due\", \"id\")",
+        "key=itemgetter(\"due\", \"id\"),reverse=True"
+      ]
+    ],
+    "payment": [
+      [
+        "main.py",
+        "if doc[date_field] <= as_of",
+        "if not (date_field==\"date\" and doc[date_field]==as_of) and doc[date_field] <= as_of"
+      ]
+    ],
+    "advance": [
+      [
+        "main.py",
+        "row[\"advance\"] = available",
+        "row[\"advance\"] = 0"
+      ]
+    ]
+  },
+  "R11": {
+    "zero": [
+      [
+        "main.py",
+        "len(sent) < limit",
+        "len(sent) < max(1, limit)"
+      ]
+    ],
+    "ack": [
+      [
+        "main.py",
+        "sent[:-1]",
+        "sent[1:]"
+      ]
+    ],
+    "conflict": [
+      [
+        "main.py",
+        "else \"conflict\"",
+        "else \"confirmed\""
+      ]
+    ],
+    "order": [
+      [
+        "main.py",
+        "\"sent\": sent,",
+        "\"sent\": sorted(sent),"
+      ]
+    ],
+    "persist": [
+      [
+        "main.py",
+        "notes = load_notes()",
+        "notes = {}"
+      ]
+    ],
+    "match": [
+      [
+        "main.py",
+        "\"confirmed\" if server",
+        "\"conflict\" if server"
+      ]
+    ]
+  },
+  "R02": {
+    "open": [
+      [
+        "main.py",
+        "OPEN = time(9)",
+        "OPEN = time(10)"
+      ]
+    ],
+    "close": [
+      [
+        "main.py",
+        "CLOSE = time(18)",
+        "CLOSE = time(17)"
+      ]
+    ],
+    "saturday": [
+      [
+        "main.py",
+        "weekday() < 5",
+        "weekday() < 6"
+      ]
+    ],
+    "holiday": [
+      [
+        "main.py",
+        "day not in holidays",
+        "True"
+      ]
+    ],
+    "exact": [
+      [
+        "main.py",
+        "remaining <= available",
+        "remaining < available"
+      ]
+    ],
+    "first": [
+      [
+        "main.py",
+        "day not in holidays",
+        "(not holidays or day != min(holidays))"
+      ]
+    ]
+  },
+  "R03": {
+    "open": [
+      [
+        "main.py",
+        "OPENING = time(9)",
+        "OPENING = time(10)"
+      ]
+    ],
+    "close": [
+      [
+        "main.py",
+        "CLOSING = time(18)",
+        "CLOSING = time(17)"
+      ]
+    ],
+    "saturday": [
+      [
+        "main.py",
+        "weekday() < 5",
+        "weekday() < 6"
+      ]
+    ],
+    "holiday": [
+      [
+        "main.py",
+        "day not in holidays",
+        "True"
+      ]
+    ],
+    "exact": [
+      [
+        "main.py",
+        "remaining <= available",
+        "remaining < available"
+      ]
+    ],
+    "first": [
+      [
+        "main.py",
+        "day not in holidays",
+        "(not holidays or day != min(holidays))"
+      ]
+    ]
+  },
+  "R04": {
+    "open": [
+      [
+        "main.py",
+        "OPEN = time(9)",
+        "OPEN = time(10)"
+      ]
+    ],
+    "close": [
+      [
+        "main.py",
+        "CLOSE = time(18)",
+        "CLOSE = time(17)"
+      ]
+    ],
+    "saturday": [
+      [
+        "main.py",
+        "weekday() < 5",
+        "weekday() < 6"
+      ]
+    ],
+    "holiday": [
+      [
+        "main.py",
+        "day not in holidays",
+        "True"
+      ]
+    ],
+    "exact": [
+      [
+        "main.py",
+        "remaining <= available",
+        "remaining < available"
+      ]
+    ],
+    "first": [
+      [
+        "main.py",
+        "day not in holidays",
+        "(not holidays or day != min(holidays))"
+      ]
+    ]
+  },
+  "R12": {
+    "open": [
+      [
+        "main.py",
+        "OPEN = time(9)",
+        "OPEN = time(10)"
+      ]
+    ],
+    "close": [
+      [
+        "main.py",
+        "CLOSE = time(18)",
+        "CLOSE = time(17)"
+      ]
+    ],
+    "saturday": [
+      [
+        "main.py",
+        "weekday() < 5",
+        "weekday() < 6"
+      ]
+    ],
+    "holiday": [
+      [
+        "main.py",
+        "day not in holidays",
+        "True"
+      ]
+    ],
+    "exact": [
+      [
+        "main.py",
+        "remaining <= available",
+        "remaining < available"
+      ]
+    ],
+    "first": [
+      [
+        "main.py",
+        "day not in holidays",
+        "(not holidays or day != min(holidays))"
+      ]
+    ]
+  }
+}

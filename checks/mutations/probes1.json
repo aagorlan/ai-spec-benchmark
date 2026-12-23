@@ -1,0 +1,583 @@
+{
+  "debt": {
+    "today": [
+      [
+        {
+          "as_of": "2027-04-01",
+          "invoices": [
+            {
+              "id": "0",
+              "client": "X",
+              "issued": "2026-12-12",
+              "due": "2027-04-01",
+              "amount": 100
+            }
+          ],
+          "payments": []
+        }
+      ],
+      [
+        {
+          "client": "X",
+          "current": 100,
+          "d1_30": 0,
+          "d31_60": 0,
+          "d61_plus": 0,
+          "advance": 0
+        }
+      ],
+      [
+        {
+          "client": "X",
+          "current": 0,
+          "d1_30": 100,
+          "d31_60": 0,
+          "d61_plus": 0,
+          "advance": 0
+        }
+      ]
+    ],
+    "30": [
+      [
+        {
+          "as_of": "2027-04-01",
+          "invoices": [
+            {
+              "id": "0",
+              "client": "X",
+              "issued": "2026-12-12",
+              "due": "2027-03-02",
+              "amount": 100
+            }
+          ],
+          "payments": []
+        }
+      ],
+      [
+        {
+          "client": "X",
+          "current": 0,
+          "d1_30": 100,
+          "d31_60": 0,
+          "d61_plus": 0,
+          "advance": 0
+        }
+      ],
+      [
+        {
+          "client": "X",
+          "current": 0,
+          "d1_30": 0,
+          "d31_60": 100,
+          "d61_plus": 0,
+          "advance": 0
+        }
+      ]
+    ],
+    "60": [
+      [
+        {
+          "as_of": "2027-04-01",
+          "invoices": [
+            {
+              "id": "0",
+              "client": "X",
+              "issued": "2026-12-12",
+              "due": "2027-01-31",
+              "amount": 100
+            }
+          ],
+          "payments": []
+        }
+      ],
+      [
+        {
+          "client": "X",
+          "current": 0,
+          "d1_30": 0,
+          "d31_60": 100,
+          "d61_plus": 0,
+          "advance": 0
+        }
+      ],
+      [
+        {
+          "client": "X",
+          "current": 0,
+          "d1_30": 0,
+          "d31_60": 0,
+          "d61_plus": 100,
+          "advance": 0
+        }
+      ]
+    ],
+    "priority": [
+      [
+        {
+          "as_of": "2027-04-01",
+          "invoices": [
+            {
+              "id": "0",
+              "client": "X",
+              "issued": "2026-12-12",
+              "due": "2027-03-27",
+              "amount": 100
+            },
+            {
+              "id": "1",
+              "client": "X",
+              "issued": "2026-12-12",
+              "due": "2027-01-01",
+              "amount": 100
+            }
+          ],
+          "payments": [
+            {
+              "id": "p",
+              "date": "2027-03-22",
+              "client": "X",
+              "amount": 100
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "client": "X",
+          "current": 0,
+          "d1_30": 100,
+          "d31_60": 0,
+          "d61_plus": 0,
+          "advance": 0
+        }
+      ],
+      [
+        {
+          "client": "X",
+          "current": 0,
+          "d1_30": 0,
+          "d31_60": 0,
+          "d61_plus": 100,
+          "advance": 0
+        }
+      ]
+    ],
+    "payment": [
+      [
+        {
+          "as_of": "2027-04-01",
+          "invoices": [
+            {
+              "id": "0",
+              "client": "X",
+              "issued": "2026-12-12",
+              "due": "2027-03-27",
+              "amount": 100
+            }
+          ],
+          "payments": [
+            {
+              "id": "p",
+              "date": "2027-04-01",
+              "client": "X",
+              "amount": 20
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "client": "X",
+          "current": 0,
+          "d1_30": 80,
+          "d31_60": 0,
+          "d61_plus": 0,
+          "advance": 0
+        }
+      ],
+      [
+        {
+          "client": "X",
+          "current": 0,
+          "d1_30": 100,
+          "d31_60": 0,
+          "d61_plus": 0,
+          "advance": 0
+        }
+      ]
+    ],
+    "advance": [
+      [
+        {
+          "as_of": "2027-04-01",
+          "invoices": [
+            {
+              "id": "0",
+              "client": "X",
+              "issued": "2026-12-12",
+              "due": "2027-03-27",
+              "amount": 100
+            }
+          ],
+          "payments": [
+            {
+              "id": "p",
+              "date": "2027-03-22",
+              "client": "X",
+              "amount": 130
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "client": "X",
+          "current": 0,
+          "d1_30": 0,
+          "d31_60": 0,
+          "d61_plus": 0,
+          "advance": 30
+        }
+      ],
+      [
+        {
+          "client": "X",
+          "current": 0,
+          "d1_30": 0,
+          "d31_60": 0,
+          "d61_plus": 0,
+          "advance": 0
+        }
+      ]
+    ]
+  },
+  "sync": {
+    "zero": [
+      [
+        {
+          "add": [
+            {
+              "id": "z",
+              "text": "z"
+            }
+          ],
+          "remote": [],
+          "limit": 0,
+          "lose_ack": false
+        }
+      ],
+      {
+        "sent": [],
+        "confirmed": [],
+        "pending": [
+          "z"
+        ],
+        "conflict": []
+      },
+      {
+        "sent": [
+          "z"
+        ],
+        "confirmed": [
+          "z"
+        ],
+        "pending": [],
+        "conflict": []
+      }
+    ],
+    "ack": [
+      [
+        {
+          "add": [
+            {
+              "id": "a",
+              "text": "a"
+            },
+            {
+              "id": "b",
+              "text": "b"
+            }
+          ],
+          "remote": [],
+          "limit": 2,
+          "lose_ack": true
+        }
+      ],
+      {
+        "sent": [
+          "a",
+          "b"
+        ],
+        "confirmed": [
+          "a"
+        ],
+        "pending": [
+          "b"
+        ],
+        "conflict": []
+      },
+      {
+        "sent": [
+          "a",
+          "b"
+        ],
+        "confirmed": [
+          "b"
+        ],
+        "pending": [
+          "a"
+        ],
+        "conflict": []
+      }
+    ],
+    "conflict": [
+      [
+        {
+          "add": [
+            {
+              "id": "z",
+              "text": "z"
+            }
+          ],
+          "remote": [
+            {
+              "id": "z",
+              "text": "Z"
+            }
+          ],
+          "limit": 2,
+          "lose_ack": false
+        }
+      ],
+      {
+        "sent": [],
+        "confirmed": [],
+        "pending": [],
+        "conflict": [
+          "z"
+        ]
+      },
+      {
+        "sent": [],
+        "confirmed": [
+          "z"
+        ],
+        "pending": [],
+        "conflict": []
+      }
+    ],
+    "order": [
+      [
+        {
+          "add": [
+            {
+              "id": "z",
+              "text": "z"
+            },
+            {
+              "id": "a",
+              "text": "a"
+            }
+          ],
+          "remote": [],
+          "limit": 2,
+          "lose_ack": false
+        }
+      ],
+      {
+        "sent": [
+          "z",
+          "a"
+        ],
+        "confirmed": [
+          "z",
+          "a"
+        ],
+        "pending": [],
+        "conflict": []
+      },
+      {
+        "sent": [
+          "a",
+          "z"
+        ],
+        "confirmed": [
+          "z",
+          "a"
+        ],
+        "pending": [],
+        "conflict": []
+      }
+    ],
+    "persist": [
+      [
+        {
+          "add": [
+            {
+              "id": "q",
+              "text": "q"
+            }
+          ],
+          "remote": [],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "add": [],
+          "remote": [],
+          "limit": 2,
+          "lose_ack": false
+        }
+      ],
+      {
+        "sent": [
+          "q"
+        ],
+        "confirmed": [
+          "q"
+        ],
+        "pending": [],
+        "conflict": []
+      },
+      {
+        "sent": [],
+        "confirmed": [],
+        "pending": [],
+        "conflict": []
+      }
+    ],
+    "match": [
+      [
+        {
+          "add": [
+            {
+              "id": "p",
+              "text": "p"
+            }
+          ],
+          "remote": [
+            {
+              "id": "p",
+              "text": "p"
+            }
+          ],
+          "limit": 2,
+          "lose_ack": false
+        }
+      ],
+      {
+        "sent": [],
+        "confirmed": [
+          "p"
+        ],
+        "pending": [],
+        "conflict": []
+      },
+      {
+        "sent": [],
+        "confirmed": [],
+        "pending": [],
+        "conflict": [
+          "p"
+        ]
+      }
+    ]
+  },
+  "sla": {
+    "open": [
+      [
+        {
+          "start": "2027-01-11T08:00",
+          "minutes": 30,
+          "holidays": []
+        }
+      ],
+      {
+        "due": "2027-01-11T09:30"
+      },
+      {
+        "due": "2027-01-11T10:30"
+      }
+    ],
+    "close": [
+      [
+        {
+          "start": "2027-01-11T16:45",
+          "minutes": 30,
+          "holidays": []
+        }
+      ],
+      {
+        "due": "2027-01-11T17:15"
+      },
+      {
+        "due": "2027-01-12T09:15"
+      }
+    ],
+    "saturday": [
+      [
+        {
+          "start": "2027-01-09T12:00",
+          "minutes": 30,
+          "holidays": []
+        }
+      ],
+      {
+        "due": "2027-01-11T09:30"
+      },
+      {
+        "due": "2027-01-09T12:30"
+      }
+    ],
+    "holiday": [
+      [
+        {
+          "start": "2027-01-11T12:00",
+          "minutes": 30,
+          "holidays": [
+            "2027-01-11"
+          ]
+        }
+      ],
+      {
+        "due": "2027-01-12T09:30"
+      },
+      {
+        "due": "2027-01-11T12:30"
+      }
+    ],
+    "exact": [
+      [
+        {
+          "start": "2027-01-11T17:30",
+          "minutes": 30,
+          "holidays": []
+        }
+      ],
+      {
+        "due": "2027-01-11T18:00"
+      },
+      {
+        "due": "2027-01-12T09:00"
+      }
+    ],
+    "first": [
+      [
+        {
+          "start": "2027-01-11T12:00",
+          "minutes": 30,
+          "holidays": [
+            "2027-01-11",
+            "2027-01-12"
+          ]
+        }
+      ],
+      {
+        "due": "2027-01-13T09:30"
+      },
+      {
+        "due": "2027-01-12T09:30"
+      }
+    ]
+  }
+}

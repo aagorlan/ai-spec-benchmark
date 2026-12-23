@@ -1,0 +1,58 @@
+"""One step of a resumable note queue."""
+
+import json
+import sys
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+STATE = Path(".notes-queue.json")
+
+
+def load_notes() -> dict:
+    if not STATE.exists():
+        return {}
+    # Pairs keep the original ID types as well as registration order.
+    return dict(json.loads(STATE.read_text(encoding="utf-8")))
+
+
+def save_notes(notes: dict) -> None:
+    with NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=STATE.parent, delete=False
+    ) as stream:
+        json.dump(list(notes.items()), stream, ensure_ascii=False)
+    Path(stream.name).replace(STATE)
+
+
+def dispatch(notes: dict, remote: dict, limit: int, lose_ack: bool) -> dict:
+    missing = [key for key in notes if key not in remote]
+    sent = missing[:limit]
+    acknowledged = set(sent[:-1] if lose_ack else sent)
+
+    result = {"sent": sent, "confirmed": [], "pending": [], "conflict": []}
+    # Merge existing matches and new acknowledgements in registration order.
+    for key, text in notes.items():
+        if key in remote:
+            group = "confirmed" if remote[key] == text else "conflict"
+        else:
+            group = "confirmed" if key in acknowledged else "pending"
+        result[group].append(key)
+    return result
+
+
+def main() -> None:
+    request = json.loads(sys.stdin.buffer.read().decode("utf-8"))
+    notes = load_notes()
+    previous_count = len(notes)
+    for note in request["add"]:
+        notes.setdefault(note["id"], note["text"])
+    if len(notes) != previous_count:
+        save_notes(notes)
+
+    remote = {note["id"]: note["text"] for note in request["remote"]}
+    result = dispatch(notes, remote, request["limit"], request["lose_ack"])
+    output = json.dumps(result, ensure_ascii=False)
+    sys.stdout.buffer.write((output + "\n").encode("utf-8"))
+
+
+if __name__ == "__main__":
+    main()

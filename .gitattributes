@@ -1,0 +1,4 @@
+# Preserve the original bytes of the archived submissions on all platforms.
+solutions/** -text
+checks/*.json -text
+tasks/stage*/*.md -text

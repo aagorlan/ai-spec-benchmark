@@ -88,6 +88,27 @@ class ControllerTests(unittest.TestCase):
                 p.write_text(" ")
                 self.assertEqual(bench.artifact_check(app, method), "review")
 
+    def test_failed_tests_and_missing_documents(self):
+        opts = SimpleNamespace(
+            offline=False, cases=None, task="sla", method="openspec", repeat="1"
+        )
+        row, task = bench.select(opts)[0]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "main.py").write_text("print('{}')")
+            with (
+                patch("isolated.container") as box,
+                patch("isolated.execute", return_value={"status": "ok"}),
+                patch("isolated.snapshot", return_value=root),
+                patch("bench.check_solution") as check,
+            ):
+                box.return_value.__enter__.return_value = ("name", "socket")
+                for passed, expected in [(0, "failed_tests"), (8, "review")]:
+                    check.return_value = {"passed": passed, "total": 8}
+                    result = bench.trial(opts, row, task, root / str(passed), "image")
+                    self.assertEqual(result["status"], expected)
+                    self.assertEqual(result["artifact_check"], "review")
+
     def test_live_requires_key(self):
         with (
             patch.dict(os.environ, {}, clear=True),

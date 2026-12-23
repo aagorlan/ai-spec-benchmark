@@ -158,10 +158,11 @@ def trial(args, row, task, folder, image):
             metadata["status"] = "offline_verified"
         else:
             metadata.update({k: v for k, v in result.items() if k != "cases"})
-            if metadata["status"] == "ok" and metadata["artifact_check"] == "review":
-                metadata["status"] = "review"
-            if metadata["status"] == "ok" and result["passed"] != result["total"]:
-                metadata["status"] = "failed_tests"
+            if metadata["status"] == "ok":
+                if result["passed"] != result["total"]:
+                    metadata["status"] = "failed_tests"
+                elif metadata["artifact_check"] == "review":
+                    metadata["status"] = "review"
         write(folder / "acceptance.json", result)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         metadata["status"] = "infrastructure_error"

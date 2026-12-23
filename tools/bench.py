@@ -26,6 +26,7 @@ FIELDS = [
     "output_tokens",
     "usage_complete",
     "requests",
+    "tool_calls",
     "passed",
     "total",
     "core_passed",
@@ -122,7 +123,12 @@ def trial(args, row, task, folder, image):
     try:
         with isolated.container(image, row["method"], task, folder) as (name, sock):
             metadata["setup_seconds"] = round(time.monotonic() - start, 3)
-            metrics = isolated.execute(name, sock, folder, args)
+            if getattr(args, "mode", None) == "subscription":
+                import subscription
+
+                metrics = subscription.execute(name, folder, args)
+            else:
+                metrics = isolated.execute(name, sock, folder, args)
             metadata.update(metrics)
             if metrics["status"] in ("timeout", "gateway_error", "cli_error", "limit"):
                 return metadata
@@ -193,7 +199,7 @@ def positive(n):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["plan", "smoke", "live"])
+    parser.add_argument("mode", choices=["plan", "smoke", "live", "subscription"])
     parser.add_argument("--task", choices=["sla", "debt", "sync", "all"], default="sla")
     parser.add_argument("--method", choices=["brief", "text", "openspec", "speckit"])
     parser.add_argument("--repeat", choices=["1", "2", "3", "all"], default="1")
@@ -205,8 +211,13 @@ def main():
     parser.add_argument("--max-requests", type=positive, default=60)
     parser.add_argument("--max-tokens", type=positive, default=500000)
     parser.add_argument("--timeout", type=positive, default=1200)
+    parser.add_argument(
+        "--confirm-quota",
+        action="store_true",
+        help="I checked the included ChatGPT allowance manually",
+    )
     args = parser.parse_args()
-    args.offline = args.mode != "live"
+    args.offline = args.mode in ("plan", "smoke")
     runs = select(args)
     for row, _ in runs:
         print(row["run"], row["branch"], row["task_sha256"][:12], flush=True)
@@ -220,6 +231,9 @@ def main():
         parser.error("keep results and acceptance data outside the repository")
     if args.offline:
         args.model = "gpt-5.5"
+    elif args.mode == "subscription":
+        if len(runs) != 1 or not args.model:
+            parser.error("subscription requires exactly one trial and --model")
     elif not args.model or not os.environ.get("OPENAI_API_KEY"):
         parser.error("live requires --model and OPENAI_API_KEY on the controller")
     digest = sha(args.cases.read_bytes())
@@ -247,6 +261,10 @@ def main():
     if (ROOT / ".git").exists():
         settings.update(
             commit=git("rev-parse", "HEAD"), dirty=bool(git("status", "--porcelain"))
+        )
+    if args.mode == "subscription":
+        settings["codex_version"] = (
+            isolated.checked(["codex", "--version"]).decode().strip()
         )
     write(out / "series.json", settings)
     rows = []

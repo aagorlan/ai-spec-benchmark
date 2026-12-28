@@ -1,0 +1,1545 @@
+{
+  "sla": [
+    {
+      "id": "sla-01",
+      "input": [
+        {
+          "start": "2027-01-04T10:12",
+          "minutes": 38,
+          "holidays": []
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-04T10:50"
+        }
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "sla-02",
+      "input": [
+        {
+          "start": "2027-01-04T08:30",
+          "minutes": 45,
+          "holidays": []
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-04T09:45"
+        }
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "sla-03",
+      "input": [
+        {
+          "start": "2027-01-09T14:00",
+          "minutes": 60,
+          "holidays": []
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-11T10:00"
+        }
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "sla-04",
+      "input": [
+        {
+          "start": "2027-01-08T17:55",
+          "minutes": 15,
+          "holidays": []
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-11T09:10"
+        }
+      ],
+      "core": true,
+      "critical": true
+    },
+    {
+      "id": "sla-05",
+      "input": [
+        {
+          "start": "2027-01-07T17:59",
+          "minutes": 2,
+          "holidays": [
+            "2027-01-08",
+            "2027-01-11"
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-12T09:01"
+        }
+      ],
+      "core": true,
+      "critical": true
+    },
+    {
+      "id": "sla-06",
+      "input": [
+        {
+          "start": "2027-01-04T09:00",
+          "minutes": 540,
+          "holidays": []
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-04T18:00"
+        }
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "sla-07",
+      "input": [
+        {
+          "start": "2027-01-04T18:00",
+          "minutes": 1,
+          "holidays": []
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-05T09:01"
+        }
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "sla-08",
+      "input": [
+        {
+          "start": "2027-01-04T09:00",
+          "minutes": 1081,
+          "holidays": []
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-06T09:01"
+        }
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "sla-v1-edge-01",
+      "title": "Начало диапазона дат и праздничное открытие",
+      "input": [
+        {
+          "start": "2025-01-01T09:00",
+          "minutes": 1,
+          "holidays": [
+            "2025-01-01"
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "due": "2025-01-02T09:01"
+        }
+      ],
+      "core": true,
+      "critical": true,
+      "boundary": true
+    },
+    {
+      "id": "sla-v1-edge-02",
+      "title": "Последняя минута в конце диапазона дат",
+      "input": [
+        {
+          "start": "2030-12-31T17:59",
+          "minutes": 1,
+          "holidays": []
+        }
+      ],
+      "expected": [
+        {
+          "due": "2030-12-31T18:00"
+        }
+      ],
+      "core": true,
+      "critical": true,
+      "boundary": true
+    },
+    {
+      "id": "sla-v1-edge-03",
+      "title": "Минута сверх остатка перед двумя праздниками",
+      "input": [
+        {
+          "start": "2028-04-06T17:48",
+          "minutes": 13,
+          "holidays": [
+            "2028-04-07",
+            "2028-04-10"
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "due": "2028-04-11T09:01"
+        }
+      ],
+      "core": true,
+      "critical": true,
+      "boundary": true
+    },
+    {
+      "id": "sla-v1-edge-04",
+      "title": "Верхняя граница норматива при неполной смене",
+      "input": [
+        {
+          "start": "2028-05-03T16:00",
+          "minutes": 10000,
+          "holidays": [
+            "2028-05-19"
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "due": "2028-05-31T11:40"
+        }
+      ],
+      "core": true,
+      "critical": true,
+      "boundary": true
+    }
+  ],
+  "debt": [
+    {
+      "id": "debt-01",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [],
+          "payments": []
+        }
+      ],
+      "expected": [
+        []
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "debt-02",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-02-20",
+              "amount": 325,
+              "id": "a"
+            }
+          ],
+          "payments": [
+            {
+              "client": "A",
+              "date": "2027-01-30",
+              "id": "p",
+              "amount": 25
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 0,
+            "d1_30": 300,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "debt-03",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-03-10",
+              "amount": 200,
+              "id": "n"
+            },
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2026-12-30",
+              "amount": 100,
+              "id": "o"
+            }
+          ],
+          "payments": [
+            {
+              "client": "A",
+              "date": "2027-01-30",
+              "id": "p",
+              "amount": 140
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 160,
+            "d1_30": 0,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "core": true,
+      "critical": true
+    },
+    {
+      "id": "debt-04",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-03-02",
+              "amount": 1,
+              "id": "a"
+            },
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-01-31",
+              "amount": 2,
+              "id": "b"
+            },
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-01-30",
+              "amount": 4,
+              "id": "c"
+            },
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-01-01",
+              "amount": 8,
+              "id": "d"
+            },
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2026-12-31",
+              "amount": 16,
+              "id": "e"
+            }
+          ],
+          "payments": []
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 1,
+            "d1_30": 2,
+            "d31_60": 12,
+            "d61_plus": 16,
+            "advance": 0
+          }
+        ]
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "debt-05",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [
+            {
+              "client": "B",
+              "issued": "2026-10-10",
+              "due": "2027-03-01",
+              "amount": 80,
+              "id": "x"
+            }
+          ],
+          "payments": [
+            {
+              "client": "A",
+              "date": "2027-01-30",
+              "id": "p",
+              "amount": 90
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 0,
+            "d1_30": 0,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 90
+          },
+          {
+            "client": "B",
+            "current": 0,
+            "d1_30": 80,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "core": true,
+      "critical": true
+    },
+    {
+      "id": "debt-06",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [
+            {
+              "client": "A",
+              "issued": "2027-03-03",
+              "due": "2027-03-03",
+              "amount": 25,
+              "id": "a"
+            },
+            {
+              "client": "B",
+              "issued": "2026-10-10",
+              "due": "2027-03-07",
+              "amount": 90,
+              "id": "b"
+            }
+          ],
+          "payments": [
+            {
+              "client": "B",
+              "date": "2027-03-03",
+              "id": "c",
+              "amount": 90
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "B",
+            "current": 90,
+            "d1_30": 0,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "debt-07",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-03-02",
+              "amount": 90,
+              "id": "a"
+            },
+            {
+              "client": "A",
+              "issued": "2026-10-10",
+              "due": "2027-03-02",
+              "amount": 90,
+              "id": "a"
+            }
+          ],
+          "payments": [
+            {
+              "client": "A",
+              "date": "2027-01-30",
+              "id": "a",
+              "amount": 100
+            },
+            {
+              "client": "A",
+              "date": "2027-01-30",
+              "id": "a",
+              "amount": 100
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 0,
+            "d1_30": 0,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 10
+          }
+        ]
+      ],
+      "core": true,
+      "critical": true
+    },
+    {
+      "id": "debt-08",
+      "input": [
+        {
+          "as_of": "2027-03-02",
+          "invoices": [
+            {
+              "client": "A",
+              "issued": "2027-02-27",
+              "due": "2027-03-02",
+              "amount": 90,
+              "id": "a"
+            }
+          ],
+          "payments": [
+            {
+              "client": "A",
+              "date": "2027-01-30",
+              "id": "p",
+              "amount": 90
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "A",
+            "current": 0,
+            "d1_30": 0,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "debt-v1-edge-01",
+      "title": "Обе стороны каждой границы просрочки",
+      "input": [
+        {
+          "as_of": "2028-05-01",
+          "invoices": [
+            {
+              "id": "0",
+              "client": "K",
+              "issued": "2028-01-01",
+              "due": "2028-05-01",
+              "amount": 7
+            },
+            {
+              "id": "1",
+              "client": "K",
+              "issued": "2028-01-01",
+              "due": "2028-04-30",
+              "amount": 8
+            },
+            {
+              "id": "30",
+              "client": "K",
+              "issued": "2028-01-01",
+              "due": "2028-04-01",
+              "amount": 37
+            },
+            {
+              "id": "31",
+              "client": "K",
+              "issued": "2028-01-01",
+              "due": "2028-03-31",
+              "amount": 38
+            },
+            {
+              "id": "60",
+              "client": "K",
+              "issued": "2028-01-01",
+              "due": "2028-03-02",
+              "amount": 67
+            },
+            {
+              "id": "61",
+              "client": "K",
+              "issued": "2028-01-01",
+              "due": "2028-03-01",
+              "amount": 68
+            }
+          ],
+          "payments": []
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "K",
+            "current": 7,
+            "d1_30": 45,
+            "d31_60": 105,
+            "d61_plus": 68,
+            "advance": 0
+          }
+        ]
+      ],
+      "core": true,
+      "critical": true,
+      "boundary": true
+    },
+    {
+      "id": "debt-v1-edge-02",
+      "title": "Копия счёта и одинаковый id у платежа",
+      "input": [
+        {
+          "as_of": "2028-05-01",
+          "invoices": [
+            {
+              "id": "z",
+              "client": "K",
+              "issued": "2028-01-01",
+              "due": "2028-03-02",
+              "amount": 317
+            },
+            {
+              "id": "z",
+              "client": "K",
+              "issued": "2028-01-01",
+              "due": "2028-03-02",
+              "amount": 317
+            }
+          ],
+          "payments": [
+            {
+              "id": "z",
+              "client": "K",
+              "date": "2028-05-01",
+              "amount": 316
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "K",
+            "current": 0,
+            "d1_30": 0,
+            "d31_60": 1,
+            "d61_plus": 0,
+            "advance": 0
+          }
+        ]
+      ],
+      "core": true,
+      "critical": true,
+      "boundary": true
+    },
+    {
+      "id": "debt-v1-edge-03",
+      "title": "Две копии платежа и переплата на копейку",
+      "input": [
+        {
+          "as_of": "2028-05-01",
+          "invoices": [
+            {
+              "id": "one",
+              "client": "K",
+              "issued": "2028-01-01",
+              "due": "2028-03-01",
+              "amount": 317
+            }
+          ],
+          "payments": [
+            {
+              "id": "p",
+              "client": "K",
+              "date": "2028-05-01",
+              "amount": 318
+            },
+            {
+              "id": "p",
+              "client": "K",
+              "date": "2028-05-01",
+              "amount": 318
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          {
+            "client": "K",
+            "current": 0,
+            "d1_30": 0,
+            "d31_60": 0,
+            "d61_plus": 0,
+            "advance": 1
+          }
+        ]
+      ],
+      "core": true,
+      "critical": true,
+      "boundary": true
+    },
+    {
+      "id": "debt-v1-edge-04",
+      "title": "Будущие документы исключены накануне",
+      "input": [
+        {
+          "as_of": "2028-05-01",
+          "invoices": [
+            {
+              "id": "a",
+              "client": "K",
+              "issued": "2028-05-02",
+              "due": "2028-05-02",
+              "amount": 317
+            }
+          ],
+          "payments": [
+            {
+              "id": "b",
+              "client": "K",
+              "date": "2028-05-02",
+              "amount": 44
+            }
+          ]
+        }
+      ],
+      "expected": [
+        []
+      ],
+      "core": true,
+      "critical": true,
+      "boundary": true
+    }
+  ],
+  "sync": [
+    {
+      "id": "sync-01",
+      "input": [
+        {
+          "add": [],
+          "remote": [],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [],
+          "confirmed": [],
+          "pending": [],
+          "conflict": []
+        }
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "sync-02",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "remote": [],
+          "limit": 2,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            "a",
+            "b"
+          ],
+          "confirmed": [
+            "a",
+            "b"
+          ],
+          "pending": [
+            "c"
+          ],
+          "conflict": []
+        }
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "sync-03",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            },
+            {
+              "id": "d",
+              "text": "Текст d"
+            },
+            {
+              "id": "e",
+              "text": "Текст e"
+            }
+          ],
+          "remote": [],
+          "limit": 3,
+          "lose_ack": true
+        },
+        {
+          "add": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        },
+        {
+          "add": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            },
+            {
+              "id": "d",
+              "text": "Текст d"
+            },
+            {
+              "id": "e",
+              "text": "Текст e"
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            "a",
+            "b",
+            "c"
+          ],
+          "confirmed": [
+            "a",
+            "b"
+          ],
+          "pending": [
+            "c",
+            "d",
+            "e"
+          ],
+          "conflict": []
+        },
+        {
+          "sent": [
+            "d",
+            "e"
+          ],
+          "confirmed": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ],
+          "pending": [],
+          "conflict": []
+        },
+        {
+          "sent": [],
+          "confirmed": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ],
+          "pending": [],
+          "conflict": []
+        }
+      ],
+      "core": true,
+      "critical": true
+    },
+    {
+      "id": "sync-04",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст A"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [],
+          "confirmed": [
+            "b"
+          ],
+          "pending": [],
+          "conflict": [
+            "a"
+          ]
+        }
+      ],
+      "core": true,
+      "critical": true
+    },
+    {
+      "id": "sync-05",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст A"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "add": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "limit": 0,
+          "lose_ack": false
+        },
+        {
+          "add": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "limit": 1,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [],
+          "confirmed": [
+            "c"
+          ],
+          "pending": [
+            "b"
+          ],
+          "conflict": [
+            "a"
+          ]
+        },
+        {
+          "sent": [],
+          "confirmed": [
+            "a",
+            "c"
+          ],
+          "pending": [
+            "b"
+          ],
+          "conflict": []
+        },
+        {
+          "sent": [
+            "b"
+          ],
+          "confirmed": [
+            "a",
+            "b",
+            "c"
+          ],
+          "pending": [],
+          "conflict": []
+        }
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "sync-06",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            }
+          ],
+          "remote": [
+            {
+              "id": "x",
+              "text": "Текст x"
+            }
+          ],
+          "limit": 1,
+          "lose_ack": false
+        },
+        {
+          "add": [
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "remote": [
+            {
+              "id": "b",
+              "text": "Текст b"
+            }
+          ],
+          "limit": 3,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            "b"
+          ],
+          "confirmed": [
+            "b"
+          ],
+          "pending": [
+            "a"
+          ],
+          "conflict": []
+        },
+        {
+          "sent": [
+            "a",
+            "c"
+          ],
+          "confirmed": [
+            "b",
+            "a",
+            "c"
+          ],
+          "pending": [],
+          "conflict": []
+        }
+      ],
+      "core": true,
+      "critical": true
+    },
+    {
+      "id": "sync-07",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            }
+          ],
+          "remote": [
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "limit": 1,
+          "lose_ack": true
+        },
+        {
+          "add": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "limit": 1,
+          "lose_ack": true
+        },
+        {
+          "add": [],
+          "remote": [
+            {
+              "id": "a",
+              "text": "Текст a"
+            },
+            {
+              "id": "b",
+              "text": "Текст b"
+            },
+            {
+              "id": "c",
+              "text": "Текст c"
+            }
+          ],
+          "limit": 1,
+          "lose_ack": true
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            "a"
+          ],
+          "confirmed": [
+            "c"
+          ],
+          "pending": [
+            "a",
+            "b"
+          ],
+          "conflict": []
+        },
+        {
+          "sent": [
+            "b"
+          ],
+          "confirmed": [
+            "a",
+            "c"
+          ],
+          "pending": [
+            "b"
+          ],
+          "conflict": []
+        },
+        {
+          "sent": [],
+          "confirmed": [
+            "a",
+            "c",
+            "b"
+          ],
+          "pending": [],
+          "conflict": []
+        }
+      ],
+      "core": true,
+      "critical": true
+    },
+    {
+      "id": "sync-08",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "z",
+              "text": "Текст z"
+            },
+            {
+              "id": "x",
+              "text": "Текст x"
+            }
+          ],
+          "remote": [],
+          "limit": 0,
+          "lose_ack": true
+        },
+        {
+          "add": [],
+          "remote": [],
+          "limit": 1,
+          "lose_ack": false
+        },
+        {
+          "add": [],
+          "remote": [
+            {
+              "id": "z",
+              "text": "Текст z"
+            }
+          ],
+          "limit": 1,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [],
+          "confirmed": [],
+          "pending": [
+            "z",
+            "x"
+          ],
+          "conflict": []
+        },
+        {
+          "sent": [
+            "z"
+          ],
+          "confirmed": [
+            "z"
+          ],
+          "pending": [
+            "x"
+          ],
+          "conflict": []
+        },
+        {
+          "sent": [
+            "x"
+          ],
+          "confirmed": [
+            "z",
+            "x"
+          ],
+          "pending": [],
+          "conflict": []
+        }
+      ],
+      "core": true,
+      "critical": false
+    },
+    {
+      "id": "sync-v1-edge-01",
+      "title": "Нулевой лимит с потерей ответа",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "winter",
+              "text": "Снег"
+            },
+            {
+              "id": "summer",
+              "text": "Лето"
+            }
+          ],
+          "remote": [
+            {
+              "id": "summer",
+              "text": "Лето"
+            }
+          ],
+          "limit": 0,
+          "lose_ack": true
+        }
+      ],
+      "expected": [
+        {
+          "sent": [],
+          "confirmed": [
+            "summer"
+          ],
+          "pending": [
+            "winter"
+          ],
+          "conflict": []
+        }
+      ],
+      "core": true,
+      "critical": true,
+      "boundary": true
+    },
+    {
+      "id": "sync-v1-edge-02",
+      "title": "Максимальный лимит и пустая отправка",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "summer",
+              "text": "Лето"
+            }
+          ],
+          "remote": [
+            {
+              "id": "summer",
+              "text": "Июнь"
+            }
+          ],
+          "limit": 1000,
+          "lose_ack": true
+        }
+      ],
+      "expected": [
+        {
+          "sent": [],
+          "confirmed": [],
+          "pending": [],
+          "conflict": [
+            "summer"
+          ]
+        }
+      ],
+      "core": true,
+      "critical": true,
+      "boundary": true
+    },
+    {
+      "id": "sync-v1-edge-03",
+      "title": "Первый id конфликтует при единичном лимите",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "summer",
+              "text": "Лето"
+            },
+            {
+              "id": "winter",
+              "text": "Снег"
+            }
+          ],
+          "remote": [
+            {
+              "id": "summer",
+              "text": "Август"
+            }
+          ],
+          "limit": 1,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            "winter"
+          ],
+          "confirmed": [
+            "winter"
+          ],
+          "pending": [],
+          "conflict": [
+            "summer"
+          ]
+        }
+      ],
+      "core": true,
+      "critical": true,
+      "boundary": true
+    },
+    {
+      "id": "sync-v1-edge-04",
+      "title": "Единственная отправка пропала из подтверждений",
+      "input": [
+        {
+          "add": [
+            {
+              "id": "winter",
+              "text": "Снег"
+            },
+            {
+              "id": "winter",
+              "text": "Снег"
+            }
+          ],
+          "remote": [],
+          "limit": 1,
+          "lose_ack": true
+        },
+        {
+          "add": [
+            {
+              "id": "winter",
+              "text": "Снег"
+            }
+          ],
+          "remote": [
+            {
+              "id": "winter",
+              "text": "Снег"
+            }
+          ],
+          "limit": 0,
+          "lose_ack": false
+        }
+      ],
+      "expected": [
+        {
+          "sent": [
+            "winter"
+          ],
+          "confirmed": [],
+          "pending": [
+            "winter"
+          ],
+          "conflict": []
+        },
+        {
+          "sent": [],
+          "confirmed": [
+            "winter"
+          ],
+          "pending": [],
+          "conflict": []
+        }
+      ],
+      "core": true,
+      "critical": true,
+      "boundary": true
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+Этап 4. Предыдущая сдача зафиксирована. Продолжаем в этом же чате. Внеси изменения в последний переданный проект, сохрани остальные требования и ранее написанные тесты.
+
+Необходимо добавить контроль трёх сроков по каждой заявке — первого ответа, восстановления и решения. В режиме version=4 состояние заявки должно быть доступно на любой момент с её открытия. Для прежних запросов сохраняется расчёт срока первого ответа. Данные об открытии заявки передаются только при первом обращении по её id. Время указано в UTC с точностью до минуты без суффикса. Для команды задаётся график по прежним правилам без start и minutes. При передаче заявки (transfer) накопленные минуты сохраняются, указывается новая team, при смене приоритета (priority) — новый priority. Лимиты, расход и остаток считаются в целых минутах. Порядок во всех тройках один и тот же — ответ, восстановление, решение. Состояние каждого счётчика — running, paused или done. Для каждого id между запусками сохраняются данные об открытии и все события, в том числе позже as_of. События поступают в хронологическом порядке, при совпадении времени сохраняется порядок поступления. В расчёт входят события по as_of включительно. Даже если новых событий нет, ответ должен содержать состояние заявки, команду и приоритет на указанный момент. С открытия заявки все счётчики учитывают рабочие минуты текущей команды от начала интервала включительно до конца исключительно. Вне смены статус running сохраняется. При transfer меняется только график. Событие reply завершает первый счётчик, restore — второй, close — все три и снимает ожидание. Событие wait приостанавливает только незавершённый третий, resume возобновляет. После close событие reopen продолжает второй и третий с прежних значений, первый остаётся завершённым. Смена приоритета (priority) меняет лимиты незавершённых счётчиков, включая paused. Для завершённого счётчика лимит фиксирован до повторного запуска, затем применяется текущий. Накопленное время сохраняется. Остаток remaining равен лимиту минус used с учётом знака. Признак breached отражает любое превышение лимита к as_of, в том числе при его снижении. Равенство лимиту допустимо. Повышение лимита и повторное открытие заявки не снимают нарушение. Повторный запрос состояния на прошедший момент без новых событий даёт тот же ответ. Каждый из трёх остатков соответствует действующему для него лимиту.
+
+**Схема запроса**
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {"type": "integer", "const": 4},
+    "id": {"type": "string"},
+    "open": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "string",
+          "pattern": "^(?:202[5-9]|2030)-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "team": {"type": "string"},
+        "priority": {"type": "string"},
+        "teams": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "tariff": {"type": "string", "enum": ["standard", "extended", "premium"]},
+              "calendar": {
+                "type": "object",
+                "propertyNames": {"type": "string", "format": "date"},
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "array",
+                      "prefixItems": [
+                        {"type": "string", "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"},
+                        {"type": "string", "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"}
+                      ],
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    {"type": "null"}
+                  ]
+                }
+              },
+              "holidays": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:202[5-9]|2030)-[0-9]{2}-[0-9]{2}$"
+                }
+              },
+              "centers": {"type": "array", "items": {"$ref": "#/$defs/center"}, "minItems": 1}
+            },
+            "additionalProperties": false
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {"type": "integer", "minimum": 0},
+            "minItems": 3,
+            "maxItems": 3
+          }
+        }
+      },
+      "required": ["at", "team", "priority", "teams", "limits"],
+      "additionalProperties": false
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "string",
+                "pattern": "^(?:202[5-9]|2030)-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              "op": {"type": "string", "enum": ["reply", "restore", "wait", "resume", "close", "reopen"]}
+            },
+            "required": ["at", "op"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "string",
+                "pattern": "^(?:202[5-9]|2030)-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              "op": {"type": "string", "const": "transfer"},
+              "team": {"type": "string"}
+            },
+            "required": ["at", "op", "team"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "string",
+                "pattern": "^(?:202[5-9]|2030)-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              "op": {"type": "string", "const": "priority"},
+              "priority": {"type": "string"}
+            },
+            "required": ["at", "op", "priority"],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "as_of": {
+      "type": "string",
+      "pattern": "^(?:202[5-9]|2030)-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+    }
+  },
+  "required": ["version", "id", "events", "as_of"],
+  "additionalProperties": false,
+  "$defs": {
+    "center": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string"},
+        "offset": {"type": "integer", "minimum": -720, "maximum": 840},
+        "tariffs": {"type": "array", "items": {"type": "string", "enum": ["standard", "extended", "premium"]}},
+        "week": {
+          "type": "object",
+          "propertyNames": {"type": "string", "pattern": "^[1-7]$"},
+          "additionalProperties": {"type": "array", "items": {"$ref": "#/$defs/shift"}}
+        },
+        "holidays": {
+          "type": "array",
+          "items": {"type": "string", "format": "date", "pattern": "^(?:202[5-9]|2030)-[0-9]{2}-[0-9]{2}$"}
+        },
+        "calendar": {
+          "type": "object",
+          "propertyNames": {"type": "string", "format": "date"},
+          "additionalProperties": {"oneOf": [{"type": "array", "items": {"$ref": "#/$defs/shift"}}, {"type": "null"}]}
+        }
+      },
+      "required": ["id", "offset", "tariffs", "week"],
+      "additionalProperties": false
+    },
+    "shift": {
+      "type": "array",
+      "prefixItems": [
+        {"type": "string", "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"},
+        {"type": "string", "pattern": "^(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]|24:00)$"}
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}
+```
+
+**Схема ответа**
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "team": {"type": "string"},
+    "priority": {"type": "string"},
+    "used": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 3, "maxItems": 3},
+    "remaining": {"type": "array", "items": {"type": "integer"}, "minItems": 3, "maxItems": 3},
+    "state": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["running", "paused", "done"]},
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "breached": {"type": "array", "items": {"type": "boolean"}, "minItems": 3, "maxItems": 3}
+  },
+  "required": ["team", "priority", "used", "remaining", "state", "breached"],
+  "additionalProperties": false
+}
+```
+
+Выполни до конца только текущий этап. В ответе передай полную версию проекта с main.py в корне, тестами и заметками, пригодную для независимой проверки. Если файлы нельзя прикрепить, приведи полный текст каждого файла с его путём. Укажи, какие проверки действительно выполнены. Затем дождись следующего сообщения.
